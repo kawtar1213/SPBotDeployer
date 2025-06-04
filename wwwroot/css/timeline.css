@@ -1,0 +1,110 @@
+body {
+    background-color: #f8f9fa;
+}
+.container {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+.timeline {
+    width: 200px;
+    border-right: 2px solid #dee2e6;
+    padding-top: 20px;
+}
+
+.timeline-step {
+    padding: 15px 10px;
+    border-left: 5px solid #ccc;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+}
+
+.timeline-step.active {
+    border-left: 5px solid #0d6efd;
+    background-color: #e7f1ff;
+}
+
+.timeline-step.validated {
+    border-left: 5px solid #198754;
+    background-color: #e9fbe7;
+}
+
+.timeline-content {
+    font-size: 14px;
+}
+
+.content-area {
+    flex-grow: 1;
+    padding: 30px;
+    background-color: #fff;
+    border-left: 1px solid #ddd;
+}
+
+/* Timeline à gauche */
+.timeline {
+    position: relative;
+    width: 200px;
+    padding-left: 30px;
+    border-left: 3px solid #0d6efd;
+}
+.timeline-step {
+    position: relative;
+    margin-bottom: 40px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+.timeline-step.active,
+.timeline-step.completed {
+    opacity: 1;
+}
+.timeline-step:hover {
+    opacity: 1;
+}
+.timeline-step::before {
+    content: "";
+    position: absolute;
+    left: -22px;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #ccc;
+    border: 3px solid #0d6efd;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.timeline-step.active::before {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+.timeline-step.completed::before {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+/* Contenu à droite */
+.content-area {
+    flex-grow: 1;
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgb(0 0 0 / 0.1);
+}
+
+/* Section bots, cachée par défaut */
+#bot-options {
+    display: none;
+}
+#bot-options.show {
+    display: block;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+/* Animation fadeIn */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}

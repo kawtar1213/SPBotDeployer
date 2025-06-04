@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Créer Logic App Standard";
+}
+
+<h2>Créer une Logic App Standard</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label for="logicAppName">Nom de la Logic App</label>
+        <input type="text" class="form-control" id="logicAppName" name="logicAppName" required />
+    </div>
+
+
+    <div class="form-group">
+        <label for="storageAccountName">Nom du compte de stockage</label>
+        <input type="text" class="form-control" id="storageAccountName" name="storageAccountName" required />
+    </div>
+
+    <div class="form-group">
+        <label for="appServicePlanName">Nom de l'App Service Plan</label>
+        <input type="text" class="form-control" id="appServicePlanName" name="appServicePlanName" required />
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Créer</button>
+</form>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-info mt-3">@ViewBag.Message</div>
+}

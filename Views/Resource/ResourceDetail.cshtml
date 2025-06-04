@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Détails de la Ressource";
+}
+
+<h1>Détails de la Ressource</h1>
+
+@if (ViewBag.Resource != null)
+{
+    <div class="card mt-3">
+        <div class="card-body">
+            <h5 class="card-title">@ViewBag.Resource.Name</h5>
+            <p class="card-text">
+   
+                <strong>Région :</strong> @ViewBag.Resource.Location <br />
+                
+            </p>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning mt-3">Aucune ressource trouvée.</div>
+}
+
+<h2 class="mt-4">Déployer un Modéle IA</h2>
+
+<form method="post" action="/Resource/DeployModel">
+    <div class="form-group">
+        <label for="serviceName">Nom de la ressource :</label>
+        <input type="text" class="form-control" id="serviceName" name="serviceName" value="@ViewBag.Resource?.Name" readonly />
+    </div>
+
+    <div class="form-group">
+        <label for="modelName">Choisissez un modéle :</label>
+        <select class="form-control" id="modelName" name="modelName" required>
+            <option value="gpt-4">GPT-4</option>
+            <option value="text-davinci-003">Davinci</option>
+            <option value="o3-mini">O3-Mini</option>
+            <option value="o1-mini">O1-Mini</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Déployer</button>
+</form>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-info mt-3">@ViewBag.Message</div>
+}

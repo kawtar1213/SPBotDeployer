@@ -1,0 +1,212 @@
+
+
+
+/* Général 2*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    color: #333;
+}
+/* Barre de navigation (minimisée) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.3rem 1rem; /* réduit le padding */
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255);
+    font-size: 0.9rem; 
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1rem; /* réduit la taille du logo/texte gauche */
+}
+
+.nav-menu a {
+    margin: 0 0.6rem; /* réduit l’espacement horizontal */
+    text-decoration: none;
+    color: #150d5e; /* mettre en bleu */
+    font-weight: 500;
+    transition: color 0.3s;
+    font-size: 0.9rem; /* plus petit */
+}
+.login-button {
+    background: white;         /* fond blanc */
+    color: #150d5e;            /* texte bleu */
+    padding: 0.3rem 0.8rem;
+    font-size: 0.9rem;
+    border-radius: 20px;
+    border: 2px solid #150d5e; /* ajout d'une bordure bleue */
+    transition: background 0.3s, color 0.3s;
+}
+
+.login-button:hover {
+    background: #150d5e; /* fond bleu au survol */
+    color: white;        /* texte blanc au survol */
+}
+
+
+.logo-img { 
+    height: 60px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+.nav-left {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-left .logo-img {
+    height: 50px;
+}
+
+
+
+
+.nav-menu a:hover::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    height: 2px;
+    width: 100%;
+    background-color:#150d5e;
+}
+
+
+
+/* Hero Section */
+.section1 {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 60px 40px;
+    background-color: #150d5e;
+    color: white;
+}
+
+.section2 {
+    
+    flex-wrap: wrap;
+    background-color:white;
+    color:#150d5e;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 40px;
+    gap: 40px; 
+    flex-direction: row;
+}
+
+.image-zone {
+    display: flex;
+    justify-content: flex-end;
+    flex: 1;
+    align-items: flex-start;
+    padding: 10px;
+    max-width: 80%; /* limite la taille de la zone */
+}
+
+
+
+.image-zone img {
+    max-width: 600px; /* taille réduite */
+    height: auto;
+    border-radius: 8px;
+  }
+
+
+  .text-zone h3 {
+    font-size: 1.4rem;
+    margin-top: 20px;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .text-zone h3 i {
+    color: #00bcd4;
+    font-size: 1.2rem;
+  }
+  .text-zone p {
+    margin-left: 30px;
+    margin-bottom: 10px;
+    color: #333;
+    line-height: 1.6;
+  }
+  .text-zone h3:hover {
+    color: #00bcd4;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+  }
+  .text-zone h3:hover i {
+    transform: scale(1.2);
+  }
+  .text-zone h3:not(:first-child) {
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+    margin-top: 30px;
+  }
+      
+.text-zone {
+    flex: 3;
+    max-width: 70%;
+    padding: 10px;
+  }
+  
+.docsearch-image img {
+    
+    margin-right: 50px;
+    width: 80%;
+    max-width: 1000px;
+    height: auto;
+    border-radius: 20px;
+    
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 400px;
+}
+
+.docsearch-text {
+    max-width: 2000px;
+}
+
+.docsearch-text h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #00bcd4;
+}
+
+.docsearch-text h4 {
+    color: white;
+}
+
+ul {
+    list-style: inside disc;
+    padding-left: 20px;
+}
+
+.alert-info {
+    background-color: #e3f2fd;
+    border: 1px solid #90caf9;
+    color: #0d47a1;
+}

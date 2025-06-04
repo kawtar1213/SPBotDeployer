@@ -1,0 +1,12 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\Controllers",
+    "\\Views",
+    "\\Views\\Home",
+    "\\Views\\Resource",
+    "\\Views\\Shared"
+  ],
+  "SelectedNode": "\\Controllers\\ResourceController.cs",
+  "PreviewInSolutionExplorer": false
+}

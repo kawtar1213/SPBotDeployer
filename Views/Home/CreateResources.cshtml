@@ -1,0 +1,39 @@
+
+
+@{
+    ViewData["Title"] = "Créer Ressources";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <h1>Créer Ressources</h1>
+            <form asp-action="CreateResources" method="post">
+                <div class="form-group">
+                    <label for="serviceName">Nom du service</label>
+                    <input type="text" class="form-control" id="serviceName" name="serviceName" required>
+                </div>
+                  <div class="form-group">
+        <label for="serviceType">Type de service</label>
+        <select class="form-control" id="serviceType" name="serviceType" required>
+            <option value="OpenAI">OpenAI</option>
+            <option value="KeyVault">KeyVault</option>
+            <option value="TextAnalytics">Text Analytics</option>
+            <option value="ComputerVision">Computer Vision</option>
+            <option value="AISearch">Azure AI Search</option>
+        </select>
+    </div>
+                <div class="form-group">
+                    <label for="sku">SKU</label>
+                    <input type="text" class="form-control" id="sku" name="sku" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">Localisation</label>
+                    <input type="text" class="form-control" id="location" name="location" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Créer</button>
+            </form>
+        </div>
+    </div>
+
+</div>

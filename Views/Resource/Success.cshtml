@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Succès de création";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-success" role="alert">
+        🎉 La ressource <strong>@ViewBag.ServiceName</strong> de type <strong>@ViewBag.ServiceType</strong> a été créée avec succès !
+    </div>
+
+    <a href="@Url.Action("CreateResources", "Resource")" class="btn btn-primary">Créer une autre ressource</a>
+</div>
+@if (ViewBag.ServiceType == "OpenAI")
+{
+
+<h2>Déployer un modèle OpenAI</h2>
+
+<form asp-action="DeployOpenAIModel" method="post">
+    <div class="form-group">
+        <label>Nom du service OpenAI</label>
+         <input type="text" name="serviceName" class="form-control" required value="@ViewBag.ServiceName" />
+    </div>
+
+    <div class="form-group">
+        <label>Nom du déploiement</label>
+        <input type="text" name="deploymentName" class="form-control" required />
+    </div>
+
+    <div class="form-group">
+        <label>Nom du modèle</label>
+        <input type="text" name="modelName" class="form-control" required />
+    </div>
+
+    <div class="form-group">
+        <label>Version du modèle</label>
+        <input type="text" name="modelVersion" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Déployer</button>
+</form>
+
+}
+

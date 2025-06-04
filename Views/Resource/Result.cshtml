@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Résultat";
+}
+
+<h1>Résultat</h1>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-info mt-3">@ViewBag.Message</div>
+}
+
+<a href="/Resource/CreateResources" class="btn btn-secondary mt-3">Retour</a>

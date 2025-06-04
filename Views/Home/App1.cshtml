@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Application 1";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <h1>Application 1</h1>
+       
+           
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <h3 class="mb-4">Ressources nécessaires :</h3>
+            <div class="card-deck">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Ressources Azure OpenAI</h5>
+                        <p class="card-text">Des ressources pour utiliser les services Azure OpenAI.</p>
+                        
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Ressources AI Search</h5>
+                        <p class="card-text">Des ressources pour utiliser les services Azure AI Search.</p>
+                       
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Création de Logic App</h5>
+                        <p class="card-text">Créer une Logic App pour automatiser les workflows.</p>
+                        
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Création de Key Vault</h5>
+                        <p class="card-text">Créer un Key Vault pour gérer les secrets et les clés.</p>
+                    
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        <a asp-controller="Resource" asp-action="CreateResources" asp-route-app="App2" class="btn btn-secondary">
+    Créer les ressources 
+</a>
+</div>

@@ -1,0 +1,9 @@
+@{
+    ViewBag.Title = "Ressource créée avec succès";
+}
+
+<h2>Ressource créée avec succès</h2>
+
+<p>La ressource <strong>@ViewBag.ServiceName</strong> a été créée avec succès dans le groupe de ressources <strong>@ViewBag.ResourceGroupName</strong>.</p>
+
+<a href="@Url.Action("AllResources", "Resource")">Voir toutes les ressources</a>

@@ -1,0 +1,325 @@
+{
+    "definition": {
+        "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+        "contentVersion": "1.0.0.0",
+        "triggers": {
+            "When_a_HTTP_request_is_received": {
+                "type": "Request",
+                "kind": "Http"
+            }
+        },
+        "actions": {
+            "Get_files_(properties_only)": {
+                "runAfter": {},
+                "type": "ApiConnection",
+                "inputs": {
+                    "host": {
+                        "connection": {
+                            "name": "@parameters('$connections')['sharepointonline']['connectionId']"
+                        }
+                    },
+                    "method": "get",
+                    "path": "/datasets/@{encodeURIComponent(encodeURIComponent('https://digifabmaroc.sharepoint.com/sites/GPTtest'))}/tables/@{encodeURIComponent(encodeURIComponent('9343057d-0ba6-49e2-8a27-329f72cf36c0'))}/getfileitems",
+                    "queries": {
+                        "$top": 4000,
+                        "folderPath": "/Documents partages/MAROC/Conventions internationals"
+                    }
+                }
+            },
+            "For_each_1": {
+                "foreach": "@body('Get_files_(properties_only)')?['value']",
+                "actions": {
+                    "if_file_and_not_folder": {
+                        "actions": {
+                            "Get_file_content": {
+                                "type": "ApiConnection",
+                                "inputs": {
+                                    "host": {
+                                        "connection": {
+                                            "name": "@parameters('$connections')['sharepointonline-1']['connectionId']"
+                                        }
+                                    },
+                                    "method": "get",
+                                    "path": "/datasets/@{encodeURIComponent(encodeURIComponent('https://digifabmaroc.sharepoint.com/sites/GPTtest'))}/files/@{encodeURIComponent(item()?['{Identifier}'])}/content",
+                                    "queries": {
+                                        "inferContentType": true
+                                    }
+                                }
+                            },
+                            "Set_variable_if_exist_true": {
+                                "runAfter": {
+                                    "Get_Blob_Metadata_(V2)": [
+                                        "Succeeded"
+                                    ]
+                                },
+                                "type": "SetVariable",
+                                "inputs": {
+                                    "name": "ifalreadyexists",
+                                    "value": true
+                                }
+                            },
+                            "Set_variable_if_exists_false": {
+                                "runAfter": {
+                                    "Get_Blob_Metadata_(V2)": [
+                                        "Failed"
+                                    ]
+                                },
+                                "type": "SetVariable",
+                                "inputs": {
+                                    "name": "ifalreadyexists",
+                                    "value": false
+                                }
+                            },
+                            "Get_Blob_Metadata_(V2)": {
+                                "runAfter": {
+                                    "Get_file_content": [
+                                        "Succeeded"
+                                    ]
+                                },
+                                "type": "ApiConnection",
+                                "inputs": {
+                                    "host": {
+                                        "connection": {
+                                            "name": "@parameters('$connections')['azureblob']['connectionId']"
+                                        }
+                                    },
+                                    "method": "get",
+                                    "path": "/v2/datasets/@{encodeURIComponent(encodeURIComponent('AccountNameFromSettings'))}/files/@{encodeURIComponent(encodeURIComponent('/container1147/',item()?['{FilenameWithExtension}']))}"
+                                }
+                            },
+                            "Create_SAS_URI_by_path_(V2)_1": {
+                                "runAfter": {
+                                    "Set_variable_if_exist_true": [
+                                        "Succeeded"
+                                    ]
+                                },
+                                "type": "ApiConnection",
+                                "inputs": {
+                                    "host": {
+                                        "connection": {
+                                            "name": "@parameters('$connections')['azureblob']['connectionId']"
+                                        }
+                                    },
+                                    "method": "post",
+                                    "body": {
+                                        "Permissions": "Read,Write"
+                                    },
+                                    "path": "/v2/datasets/@{encodeURIComponent('AccountNameFromSettings')}/CreateSharedLinkByPath",
+                                    "queries": {
+                                        "path": "@body('Get_Blob_Metadata_(V2)')?['Path']"
+                                    }
+                                }
+                            },
+                            "HTTP_get_meta_1": {
+                                "runAfter": {
+                                    "Create_SAS_URI_by_path_(V2)_1": [
+                                        "Succeeded"
+                                    ]
+                                },
+                                "type": "Http",
+                                "inputs": {
+                                    "uri": "@{body('Create_SAS_URI_by_path_(V2)_1')?['WebUrl']}&comp=metadata",
+                                    "method": "HEAD"
+                                },
+                                "runtimeConfiguration": {
+                                    "contentTransfer": {
+                                        "transferMode": "Chunked"
+                                    }
+                                }
+                            },
+                            "HTTP_overwrite_meta_1": {
+                                "runAfter": {
+                                    "HTTP_get_meta_1": [
+                                        "Succeeded"
+                                    ]
+                                },
+                                "type": "Http",
+                                "inputs": {
+                                    "uri": "@{body('Create_SAS_URI_by_path_(V2)_1')?['WebUrl']}&comp=metadata",
+                                    "method": "PUT",
+                                    "headers": {
+                                        "x-ms-meta-sharepointlink": "@{item()?['{Link}']}",
+                                        "x-ms-meta-lastmodified": "@{formatDateTime(item()?['Modified'],'dd-MM-yyyy')}",
+                                        "x-ms-meta-lastmodifiedby": "@{item()?['Editor']?['DisplayName']}",
+                                        "x-ms-meta-created": "@{formatDateTime(item()?['Created'],'dd-MM-yyyy')}",
+                                        "x-ms-meta-createdby": "@{item()?['Author']?['DisplayName']}",
+                                        "x-ms-meta-datebo": "@{item()?['DateduBO']}",
+                                        "x-ms-meta-sharepointid": "@{item()?['{DriveItemId}']}"
+                                    }
+                                },
+                                "runtimeConfiguration": {
+                                    "contentTransfer": {
+                                        "transferMode": "Chunked"
+                                    }
+                                }
+                            },
+                            "Create_blob_(V2)": {
+                                "runAfter": {
+                                    "Set_variable_if_exists_false": [
+                                        "Succeeded"
+                                    ]
+                                },
+                                "type": "ApiConnection",
+                                "inputs": {
+                                    "host": {
+                                        "connection": {
+                                            "name": "@parameters('$connections')['azureblob']['connectionId']"
+                                        }
+                                    },
+                                    "method": "post",
+                                    "body": "@body('Get_file_content')",
+                                    "headers": {
+                                        "ReadFileMetadataFromServer": true
+                                    },
+                                    "path": "/v2/datasets/@{encodeURIComponent(encodeURIComponent('AccountNameFromSettings'))}/files",
+                                    "queries": {
+                                        "folderPath": "/container1147",
+                                        "name": "@item()?['{FilenameWithExtension}']",
+                                        "queryParametersSingleEncoded": true
+                                    }
+                                },
+                                "runtimeConfiguration": {
+                                    "contentTransfer": {
+                                        "transferMode": "Chunked"
+                                    }
+                                }
+                            },
+                            "Create_SAS_URI_by_path_(V2)": {
+                                "runAfter": {
+                                    "Create_blob_(V2)": [
+                                        "Succeeded"
+                                    ]
+                                },
+                                "type": "ApiConnection",
+                                "inputs": {
+                                    "host": {
+                                        "connection": {
+                                            "name": "@parameters('$connections')['azureblob']['connectionId']"
+                                        }
+                                    },
+                                    "method": "post",
+                                    "body": {
+                                        "Permissions": "Read,Write"
+                                    },
+                                    "path": "/v2/datasets/@{encodeURIComponent('AccountNameFromSettings')}/CreateSharedLinkByPath",
+                                    "queries": {
+                                        "path": "@body('Create_blob_(V2)')?['Path']"
+                                    }
+                                }
+                            },
+                            "HTTP_get_meta": {
+                                "runAfter": {
+                                    "Create_SAS_URI_by_path_(V2)": [
+                                        "Succeeded"
+                                    ]
+                                },
+                                "type": "Http",
+                                "inputs": {
+                                    "uri": "@{body('Create_SAS_URI_by_path_(V2)')?['WebUrl']}&comp=metadata",
+                                    "method": "HEAD"
+                                },
+                                "runtimeConfiguration": {
+                                    "contentTransfer": {
+                                        "transferMode": "Chunked"
+                                    }
+                                }
+                            },
+                            "HTTP_overwrite_meta": {
+                                "runAfter": {
+                                    "HTTP_get_meta": [
+                                        "Succeeded"
+                                    ]
+                                },
+                                "type": "Http",
+                                "inputs": {
+                                    "uri": "@{body('Create_SAS_URI_by_path_(V2)')?['WebUrl']}&comp=metadata",
+                                    "method": "PUT",
+                                    "headers": {
+                                        "x-ms-meta-sharepointlink": "@{item()?['{Link}']}",
+                                        "x-ms-meta-lastmodified": "@{formatDateTime(item()?['Modified'],'dd-MM-yyyy')}",
+                                        "x-ms-meta-lastmodifiedby": "@{item()?['Editor']?['DisplayName']}",
+                                        "x-ms-meta-created": "@{formatDateTime(item()?['Created'],'dd-MM-yyyy')}",
+                                        "x-ms-meta-createdby": "@{item()?['Author']?['DisplayName']}",
+                                        "x-ms-meta-datebo": "@{item()?['DateduBO']}",
+                                        "x-ms-meta-sharepointid": "@{item()?['{DriveItemId}']}"
+                                    }
+                                },
+                                "runtimeConfiguration": {
+                                    "contentTransfer": {
+                                        "transferMode": "Chunked"
+                                    }
+                                }
+                            }
+                        },
+                        "else": {
+                            "actions": {}
+                        },
+                        "expression": {
+                            "and": [
+                                {
+                                    "equals": [
+                                        "@item()?['{IsFolder}']",
+                                        false
+                                    ]
+                                }
+                            ]
+                        },
+                        "type": "If"
+                    }
+                },
+                "runAfter": {
+                    "Initialize_variable": [
+                        "Succeeded"
+                    ]
+                },
+                "type": "Foreach"
+            },
+            "Initialize_variable": {
+                "runAfter": {
+                    "Get_files_(properties_only)": [
+                        "Succeeded"
+                    ]
+                },
+                "type": "InitializeVariable",
+                "inputs": {
+                    "variables": [
+                        {
+                            "name": "ifalreadyexists",
+                            "type": "boolean",
+                            "value": false
+                        }
+                    ]
+                }
+            }
+        },
+        "outputs": {},
+        "parameters": {
+            "$connections": {
+                "type": "Object",
+                "defaultValue": {}
+            }
+        }
+    },
+    "parameters": {
+        "$connections": {
+            "type": "Object",
+            "value": {
+                "sharepointonline": {
+                    "id": "/subscriptions/A2563A3F-CDDD-4CE9-AA83-20A92D6027CE/providers/Microsoft.Web/locations/EAST US/managedApis/sharepointonline",
+                    "connectionId": "/subscriptions/A2563A3F-CDDD-4CE9-AA83-20A92D6027CE/resourceGroups/LEARN/providers/Microsoft.Web/connections/sharepointonline",
+                    "connectionName": "sharepointonline"
+                },
+                "sharepointonline-1": {
+                    "id": "/subscriptions/a2563a3f-cddd-4ce9-aa83-20a92d6027ce/providers/Microsoft.Web/locations/eastus/managedApis/sharepointonline",
+                    "connectionId": "/subscriptions/a2563a3f-cddd-4ce9-aa83-20a92d6027ce/resourceGroups/Learn/providers/Microsoft.Web/connections/sharepointonline",
+                    "connectionName": "sharepointonline"
+                },
+                "azureblob": {
+                    "id": "/subscriptions/a2563a3f-cddd-4ce9-aa83-20a92d6027ce/providers/Microsoft.Web/locations/eastus/managedApis/azureblob",
+                    "connectionId": "/subscriptions/a2563a3f-cddd-4ce9-aa83-20a92d6027ce/resourceGroups/Learn/providers/Microsoft.Web/connections/azureblob",
+                    "connectionName": "azureblob"
+                }
+            }
+        }
+    }
+}

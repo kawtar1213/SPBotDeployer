@@ -1,0 +1,40 @@
+body {
+    background-color: #f4f6fa;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.card-app {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-app:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    background-color: #1a0050;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.btn-app {
+    background-color: #1a0050;
+    color: white;
+    border-radius: 30px;
+}
+
+.btn-app:hover {
+    background-color: #290075;
+}

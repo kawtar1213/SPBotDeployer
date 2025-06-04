@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Mes Ressources";
+}
+
+<h1>Mes Ressources</h1>
+
+<!-- Bouton pour ajouter une nouvelle ressource avec une icône -->
+<a href="/Resource/CreateResources" class="btn btn-primary mb-3">
+    <i class="fas fa-plus"></i> Ajouter une nouvelle ressource
+</a>
+
+@if (ViewBag.Resources != null)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Type</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var resource in ViewBag.Resources)
+            {
+                <tr>
+                    <td>@resource.Name</td>
+                    <td>@resource.Type</td>
+                    <td>
+                        @if (resource.Type == "OpenAI")
+                        {
+                             <form asp-action="DeployOpenAIModel" method="post">
+                    <input type="hidden" name="resourceGroupName" value="@ViewBag.ResourceGroupName" />
+                    <input type="hidden" name="serviceName" value="@ViewBag.ServiceName" />
+                    <input type="hidden" name="modelName" value="o3-mini" />
+                    <input type="hidden" name="deploymentName" value="Global" />
+                    <button type="submit" class="btn btn-success">Déployer le modèle </button>
+                </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a href="@Url.Action("CreateLogicApp", "Resource")" class="btn btn-primary">Créer une Logic App</a>
+
+}
+else
+{
+    <p>Aucune ressource trouvée.</p>
+}

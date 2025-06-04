@@ -1,0 +1,90 @@
+﻿@{
+    Layout = null;
+    ViewData["Title"] = "Bienvenue - SmartBot Deploy";
+}
+
+<link rel="stylesheet" href="~/css/home.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <header class="navbar">
+    <div class="nav-left">
+    <img src="~/images/logo-smartbot.png" alt="Logo SmartBot Deploy" class="logo-img" />
+    </div>
+        <nav class="nav-menu">
+            <a asp-action="Index">Accueil</a>
+            <a asp-controller="Resource" asp-action="DocSearchOverview">DocSearch</a>
+            <a asp-action="dashboard" class="login-button">S'authentifier</a>
+        </nav>
+    </header>
+
+
+<div class="hero-section">
+    <main class="content">
+        <div class="text-zone">
+            <h1>DocSearch Deploy</h1>
+            <p class="slogan">Votre passerelle intelligente vers l’automatisation des assistants IA sur SharePoint, propulsée par Azure</p>
+
+            <ul class="wizard-steps">
+                <li>Déploiement automatique des ressources Azure clés (OpenAI, AI Search, Key Vault...)</li>
+                <li>Configuration sécurisée et gestion centralisée des accès et des secrets</li>
+                <li>Connexion fluide à votre environnement SharePoint</li>
+                <li>Lancement rapide et interactif de votre assistant IA opérationnel</li>
+            </ul>
+            <form action="/Ressources/dashboard" method="get">
+                <button asp-action="dashboard" class="start-button">🚀 Lancer mon assistant intelligent</button>
+            </form>
+        </div>
+
+        <div class="image-zone">
+            <img src="~/images/micosoft-azure.png" alt="Illustration de l'écosystème Azure" />
+        </div>
+    </main>
+
+    <section class="timeline-guide">
+    
+    <div class="timeline-container">
+
+        <div class="timeline-item">
+            <div class="timeline-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+            <div class="timeline-content">
+                <h3>1. Création des ressources Azure</h3>
+                <p>Générez automatiquement les services comme Azure OpenAI, AI Search, Key Vault sans aucune ligne de commande.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="timeline-content">
+                <h3>2. Sécurisation des accès</h3>
+                <p>Vos clés API et secrets sont stockés dans Azure Key Vault. L'accès est sécurisé via Microsoft Entra ID.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-icon">
+                <i class="fab fa-microsoft"></i>
+            </div>
+            <div class="timeline-content">
+                <h3>3. Connexion à SharePoint</h3>
+                <p>Connectez facilement votre environnement Microsoft 365 et sélectionnez le site SharePoint de déploiement.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-icon">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="timeline-content">
+                <h3>4. Déploiement de l’assistant IA</h3>
+                <p>Le bot est déployé et prêt à interagir. Vous pouvez immédiatement le tester et l'améliorer.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+</div>
