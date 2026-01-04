@@ -139,7 +139,7 @@ public async Task<List<string>> GetAllAISearchServicesAsync(string subscriptionI
 // Méthode pour stocker les informations du service de recherche dans Azure Key Vault
 private async Task StoreSearchServiceKeysInKeyVault(string indexName, string apiKey, string endpoint)
 {
-    var keyVaultUrl = "https://dgbkeyvaultk.vault.azure.net/";
+    var keyVaultUrl = "**************************************";
     var credential = new DefaultAzureCredential();
     var client = new SecretClient(new Uri(keyVaultUrl), credential);
 

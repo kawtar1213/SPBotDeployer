@@ -38,7 +38,7 @@ public class OpenAiService : IAIOpenAiService
 
     public async Task<string> DeployOpenAIModel(ResourceGroupResource resourceGroup, string serviceName, string deploymentName, string modelName, string modelVersion)
 {
-    string subscriptionId = "a2563a3f-cddd-4ce9-aa83-20a92d6027ce";
+    string subscriptionId = "**************************************";
     resourceGroup = await resourceGroup.GetAsync();
     string resourceGroupName = resourceGroup.Data.Name;
 

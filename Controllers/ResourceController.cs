@@ -29,8 +29,8 @@ namespace MonApplicationAzure.Controllers
 
         private readonly ArmClient _client;
 
-        private readonly string _subscriptionId = "a2563a3f-cddd-4ce9-aa83-20a92d6027ce";
-        private readonly string _resourceGroupName = "kawtarRG";
+        private readonly string _subscriptionId = "**************************************";
+        private readonly string _resourceGroupName = "Votre GR";
 
         public ResourceController(
             IAISearchService aiSearchService,
