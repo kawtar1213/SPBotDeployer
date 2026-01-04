@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+.vscode/
+
+# Build
+bin/
+obj/
+
+# Node
+node_modules/
+dist/
+
+# Secrets / config
+appsettings.*.json
+
+# Logs / caches
+*.log
+
+# MacOS
+.DS_Store
