@@ -1,11 +1,8 @@
-# Visual Studio / .NET
 bin/
 obj/
 *.user
 *.suo
 *.cache
 *.json
-
-# Secrets
 appsettings.json
-logicapp_workflow.json
+Resources/logicapp_workflow.json
