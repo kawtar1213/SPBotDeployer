@@ -1,0 +1,80 @@
+@{
+    ViewData["Title"] = "Sélectionner une ressource OpenAI";
+}
+
+<h2 class="mt-4 mb-3">Sélectionner une ressource OpenAI</h2>
+
+<!-- Section de sélection d'une ressource OpenAI -->
+<div id="openai-resources-container" class="mt-4">
+    <form asp-action="SelectOpenAiResource" asp-controller="Resource" method="post">
+        <label for="existingOpenAiResource">Sélectionner une ressource OpenAI existante :</label>
+        <select id="existingOpenAiResource" name="selectedOpenAiResource" class="form-control">
+            <option value="">Chargement...</option>
+        </select>
+        <button type="submit" class="button-34 mt-2">Utiliser cette ressource</button>
+    </form>
+</div>
+
+<!-- Affichage messages de succès ou d'erreur -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success mt-3">
+        @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger mt-3">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<!-- Script pour charger dynamiquement les ressources OpenAI -->
+<script>
+    async function fetchOpenAiResources() {
+        try {
+            const response = await fetch('/Resource/ListOpenAiResources');
+            if (!response.ok) {
+                throw new Error('Erreur HTTP ' + response.status);
+            }
+            const resources = await response.json();
+
+            const select = document.getElementById('existingOpenAiResource');
+            select.innerHTML = '';
+
+            if (!resources || resources.length === 0) {
+                const option = document.createElement('option');
+                option.textContent = 'Aucune ressource trouvée.';
+                option.disabled = true;
+                select.appendChild(option);
+                return;
+            }
+
+            const defaultOption = document.createElement('option');
+            defaultOption.textContent = 'Choisir une ressource...';
+            defaultOption.value = '';
+            select.appendChild(defaultOption);
+
+            resources.forEach(resource => {
+                const option = document.createElement('option');
+                const name = resource?.data?.name || resource?.name || "Nom inconnu";
+                const rg = resource?.id?.resourceGroupName || "RG ?";
+                const loc = resource?.data?.location || "N/A";
+                const sku = resource?.data?.sku?.name || "SKU ?";
+                option.value = name;
+                option.textContent = `${name} (${rg} - ${loc} - ${sku})`;
+                select.appendChild(option);
+            });
+        } catch (error) {
+            const select = document.getElementById('existingOpenAiResource');
+            select.innerHTML = '';
+            const option = document.createElement('option');
+            option.textContent = 'Erreur : ' + error.message;
+            option.disabled = true;
+            select.appendChild(option);
+            console.error(error);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', fetchOpenAiResources);
+</script>

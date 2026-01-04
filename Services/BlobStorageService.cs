@@ -1,4 +1,6 @@
 using Azure;
+using Azure.Core;
+using Azure.ResourceManager;
 using Azure.ResourceManager.Resources;
 using Azure.ResourceManager.Storage;
 using Azure.ResourceManager.Storage.Models;
@@ -10,6 +12,12 @@ namespace MonApplicationAzure.Services
 {
     public class BlobStorageService : IBlobStorageService
     {
+        private readonly ArmClient _client;
+
+        public BlobStorageService(ArmClient client)
+        {
+            _client = client;
+        }
         public async Task CreateBlobStorageAccountAsync(ResourceGroupResource resourceGroup, string storageAccountName, string location)
         {
             var storageCollection = resourceGroup.GetStorageAccounts();
@@ -62,7 +70,7 @@ namespace MonApplicationAzure.Services
                 );
 
                 // Définir le nom du conteneur
-                string containerName = "documents"; 
+                string containerName = "documents";
 
                 // Créer un conteneur
                 var containerClient = blobServiceClient.GetBlobContainerClient(containerName);
@@ -84,6 +92,25 @@ namespace MonApplicationAzure.Services
             {
                 Console.WriteLine($"Erreur lors de la création du compte de stockage '{storageAccountName}'.");
             }
+        }
+        
+        
+        public async Task<List<StorageAccountResource>> GetAllBlobStorageAccountsAsync(string subscriptionId)
+        {
+            var results = new List<StorageAccountResource>();
+            var subscription = _client.GetSubscriptionResource(new ResourceIdentifier($"/subscriptions/{subscriptionId}"));
+            var resourceGroups = subscription.GetResourceGroups();
+
+            await foreach (var rg in resourceGroups)
+            {
+                var storageAccounts = rg.GetStorageAccounts();
+                await foreach (var account in storageAccounts)
+                {
+                    results.Add(account);
+                }
+            }
+
+            return results;
         }
     }
 }

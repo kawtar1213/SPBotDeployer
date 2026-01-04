@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\MonApplicationAzure\\MonApplicationAzure.csproj": {}
+    "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\MonApplicationAzure.csproj": {}
   },
   "projects": {
-    "C:\\MonApplicationAzure\\MonApplicationAzure.csproj": {
+    "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\MonApplicationAzure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\MonApplicationAzure\\MonApplicationAzure.csproj",
+        "projectUniqueName": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\MonApplicationAzure.csproj",
         "projectName": "MonApplicationAzure",
-        "projectPath": "C:\\MonApplicationAzure\\MonApplicationAzure.csproj",
+        "projectPath": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\MonApplicationAzure.csproj",
         "packagesPath": "C:\\Users\\HP\\.nuget\\packages\\",
-        "outputPath": "C:\\MonApplicationAzure\\obj\\",
+        "outputPath": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\HP\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -50,7 +50,7 @@
             },
             "Azure.Identity": {
               "target": "Package",
-              "version": "[1.13.2, )"
+              "version": "[1.14.2, )"
             },
             "Azure.ResourceManager": {
               "target": "Package",
@@ -94,7 +94,15 @@
             },
             "Azure.Storage.Blobs": {
               "target": "Package",
-              "version": "[12.24.0, )"
+              "version": "[12.25.0, )"
+            },
+            "Microsoft.Graph": {
+              "target": "Package",
+              "version": "[5.85.0, )"
+            },
+            "Microsoft.Identity.Client": {
+              "target": "Package",
+              "version": "[4.73.1, )"
             },
             "Microsoft.Identity.Web": {
               "target": "Package",

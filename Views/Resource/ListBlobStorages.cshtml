@@ -1,0 +1,93 @@
+@{
+    ViewData["Title"] = "Liste des comptes de stockage Blob Azure";
+}
+
+<h2 class="mt-4 mb-3">Comptes de stockage Blob Azure</h2>
+
+<!-- ✅ Formulaire de sélection -->
+<div class="mt-3">
+    <form asp-controller="Resource" asp-action="SelectBlobStorageResource" method="post">
+        <label for="blobStorageSelect">Sélectionner une ressource Blob Storage :</label>
+        <select id="blobStorageSelect" name="selectedBlobStorage" class="form-control" required>
+            <option value="">Chargement...</option>
+        </select>
+        <button type="submit" class="btn btn-primary mt-2">Utiliser cette ressource</button>
+    </form>
+</div>
+
+<!-- ✅ Table de visualisation -->
+<table class="table table-bordered mt-4" id="blobStorageTable">
+    <thead class="thead-dark">
+        <tr>
+            <th>Nom du compte</th>
+            <th>Groupe de ressources</th>
+            <th>Emplacement</th>
+            <th>SKU</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Les lignes seront insérées dynamiquement -->
+    </tbody>
+</table>
+
+<!-- ✅ Messages de retour -->
+@if (TempData["BlobStorageSelected"] != null)
+{
+    <div class="alert alert-success mt-3">
+        Blob Storage sélectionné avec succès.
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger mt-3">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<!-- ✅ Script JavaScript -->
+<script>
+    document.addEventListener("DOMContentLoaded", async () => {
+        try {
+            const response = await fetch('/Resource/GetAllBlobStorages');
+            if (!response.ok) throw new Error("Erreur lors de la récupération des comptes Blob Storage.");
+
+            const data = await response.json();
+
+            // Remplir la table
+            const tableBody = document.querySelector("#blobStorageTable tbody");
+            tableBody.innerHTML = "";
+
+            if (data.length === 0) {
+                tableBody.innerHTML = "<tr><td colspan='4'>Aucun compte Blob Storage trouvé.</td></tr>";
+            } else {
+                data.forEach(account => {
+                    const row = `<tr>
+                        <td>${account.name}</td>
+                        <td>${account.resourceGroup}</td>
+                        <td>${account.location}</td>
+                        <td>${account.sku}</td>
+                    </tr>`;
+                    tableBody.innerHTML += row;
+                });
+            }
+
+            // Remplir la dropdown
+            const select = document.getElementById("blobStorageSelect");
+            select.innerHTML = '<option value="">Choisir un compte...</option>';
+            data.forEach(account => {
+                const option = document.createElement("option");
+                option.value = account.name;
+                option.textContent = `${account.name} (${account.resourceGroup})`;
+                select.appendChild(option);
+            });
+
+        } catch (error) {
+            console.error("Erreur:", error);
+            const tableBody = document.querySelector("#blobStorageTable tbody");
+            tableBody.innerHTML = "<tr><td colspan='4'>Erreur lors du chargement des données.</td></tr>";
+
+            const select = document.getElementById("blobStorageSelect");
+            select.innerHTML = '<option value="">Erreur de chargement</option>';
+        }
+    });
+</script>

@@ -1,4 +1,5 @@
 using Azure;
+using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.AppService;
 using Azure.ResourceManager.AppService.Models;
@@ -19,6 +20,33 @@ namespace MonApplicationAzure.Services
             _resourceGroupName = resourceGroupName ?? throw new ArgumentNullException(nameof(resourceGroupName));
             _client = client ?? throw new ArgumentNullException(nameof(client));
         }
+        
+        public async Task<List<WebSiteResource>> GetAllLogicAppsStandardAsync()
+{
+    var logicApps = new List<WebSiteResource>();
+
+    try
+    {
+        var subscription = _client.GetSubscriptionResource(new ResourceIdentifier($"/subscriptions/{_subscriptionId}"));
+        await foreach (var resourceGroup in subscription.GetResourceGroups().GetAllAsync())
+        {
+            await foreach (var webApp in resourceGroup.GetWebSites().GetAllAsync())
+            {
+                // Filtrer les Logic Apps Standard (fonction app avec kind = workflowapp)
+                if (webApp.Data.Kind != null && webApp.Data.Kind.Contains("workflowapp"))
+                {
+                    logicApps.Add(webApp);
+                }
+            }
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine("Erreur lors de la récupération des Logic Apps Standard : " + ex.Message);
+    }
+
+    return logicApps;
+}
 
         public async Task CreateLogicAppStandard(string logicAppName, string storageAccountName, string appServicePlanName)
         {

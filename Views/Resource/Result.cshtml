@@ -1,12 +1,14 @@
 @{
-    ViewData["Title"] = "Résultat";
+    ViewBag.Title = "Résultat";
 }
 
-<h1>Résultat</h1>
+<h2>Résultat</h2>
 
-@if (ViewBag.Message != null)
+@if (TempData["ErrorMessage"] != null)
 {
-    <div class="alert alert-info mt-3">@ViewBag.Message</div>
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
 }
-
-<a href="/Resource/CreateResources" class="btn btn-secondary mt-3">Retour</a>
+else
+{
+    <div class="alert alert-info">Aucun message à afficher.</div>
+}

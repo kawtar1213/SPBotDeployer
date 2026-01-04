@@ -1,6 +1,8 @@
 using System.Net.Http.Headers;
 using System.Text;
+using Azure.Core;
 using Azure.Identity;
+using Azure.ResourceManager;
 using Azure.ResourceManager.CognitiveServices;
 using Azure.ResourceManager.CognitiveServices.Models;
 using Azure.ResourceManager.Resources;
@@ -28,9 +30,8 @@ public class OpenAiService : IAIOpenAiService
     // Récupérer l'endpoint du service OpenAI
     var cognitiveService = await resourceGroup.GetCognitiveServicesAccounts().GetAsync(serviceName);
     string endpoint = cognitiveService.Value.Data.Properties.Endpoint;
+    
 
-    // Enregistrer la clé API, l'endpoint et le nom de la ressource dans Azure Key Vault
-    await StoreOpenAIServiceKeysInKeyVault(serviceName, apiKey, endpoint);
 
         
     }
@@ -81,38 +82,41 @@ public class OpenAiService : IAIOpenAiService
     }
     }
 
-   
-
-    public async Task<string> StoreOpenAIServiceKeysInKeyVault(string serviceName, string apiKey, string endpoint)
-    {   var keyVaultUrl = "https://ennasserkeyvault.vault.azure.net/";
+    public async Task<List<CognitiveServicesAccountResource>> GetAllOpenAiResourcesAsync(string subscriptionId)
+{
     var credential = new DefaultAzureCredential();
-    var client = new SecretClient(new Uri(keyVaultUrl), credential);
+    var armClient = new ArmClient(credential);
+    var subscription = armClient.GetSubscriptionResource(new ResourceIdentifier($"/subscriptions/{subscriptionId}"));
 
-    // Enregistrer la clé API
-    await client.SetSecretAsync(new KeyVaultSecret($"{serviceName}-apiKey", apiKey));
+    var openAiResources = new List<CognitiveServicesAccountResource>();
 
-    // Enregistrer l'endpoint
-    await client.SetSecretAsync(new KeyVaultSecret($"{serviceName}-endpoint", endpoint));
-
-    // Enregistrer le nom du service
-    await client.SetSecretAsync(new KeyVaultSecret($"{serviceName}-serviceName", serviceName));
-
-    Console.WriteLine($"Clé API, endpoint et nom de la ressource pour {serviceName} enregistrés avec succès dans Key Vault.");
-    
-    return $"Keys and endpoint for {serviceName} successfully stored in Key Vault.";
+    await foreach (var rg in subscription.GetResourceGroups().GetAllAsync())
+    {
+        await foreach (var csAccount in rg.GetCognitiveServicesAccounts().GetAllAsync())
+        {
+            if (csAccount.Data.Kind.Equals("OpenAI", StringComparison.OrdinalIgnoreCase))
+            {
+                openAiResources.Add(csAccount);
+            }
+        }
     }
+
+    return openAiResources;
+}
+
 
     public async Task<string> GetOpenAIKey(ResourceGroupResource resourceGroup, string serviceName)
-    {    try
     {
-        var cognitiveService = await resourceGroup.GetCognitiveServicesAccounts().GetAsync(serviceName);
-        var keys = await cognitiveService.Value.GetKeysAsync();
-        return keys.Value.Key1;  
-    }
-    catch (Exception ex)
-    {
-        throw new Exception($"Erreur lors de la récupération de la clé API : {ex.Message}");
-    }
-        
+        try
+        {
+            var cognitiveService = await resourceGroup.GetCognitiveServicesAccounts().GetAsync(serviceName);
+            var keys = await cognitiveService.Value.GetKeysAsync();
+            return keys.Value.Key1;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception($"Erreur lors de la récupération de la clé API : {ex.Message}");
+        }
+
     }
 }

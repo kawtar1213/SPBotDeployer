@@ -13,7 +13,7 @@ public class KeyVaultService : IKeyVaultService
         _client = client;
     }
 
-    async Task<KeyVaultResource> IKeyVaultService.CreateKeyVaultAsync(ResourceGroupResource resourceGroup, string keyVaultName, string location)
+    async Task<KeyVaultResource> IKeyVaultService.CreateKeyVaultAsync(ResourceGroupResource resourceGroup, string keyVaultName,string sku, string location)
     {
         try
         {
@@ -66,4 +66,6 @@ public class KeyVaultService : IKeyVaultService
             throw;
         }
     }
+    
+  
 }

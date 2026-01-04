@@ -1,0 +1,105 @@
+@{
+    ViewData["Title"] = "Liste des Logic Apps Standard";
+}
+
+<h2 class="mt-4 mb-3">Logic Apps Standard Azure</h2>
+
+<!-- Section affichage du tableau -->
+<div id="logicapps-container" class="mt-4">
+    <table class="table table-striped" id="logicAppsTable">
+        <thead class="thead-dark">
+            <tr>
+                <th>Nom</th>
+                <th>Groupe de ressources</th>
+                <th>Emplacement</th>
+                <th>Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td colspan="4">Chargement...</td></tr>
+        </tbody>
+    </table>
+
+    <div id="error-message" class="alert alert-danger d-none mt-3"></div>
+</div>
+
+<!-- Section sélection d'une Logic App Standard -->
+<div class="mt-4">
+    <h4>Sélectionner une Logic App Standard</h4>
+    <form asp-action="SaveSelectedLogicAppStandard" asp-controller="Resource" method="post">
+        <select id="logicAppSelect" name="selectedLogicAppName" class="form-control" required>
+            <option value="">Chargement...</option>
+        </select>
+        <button type="submit" class="btn btn-primary mt-2">Utiliser cette Logic App</button>
+    </form>
+</div>
+
+<script>
+    async function fetchLogicAppsStandard() {
+        const tableBody = document.querySelector("#logicAppsTable tbody");
+        const errorMessage = document.getElementById("error-message");
+        const select = document.getElementById('logicAppSelect');
+
+        try {
+            const response = await fetch('/Resource/GetAllLogicAppsStandard');
+            if (!response.ok) throw new Error("Erreur HTTP " + response.status);
+
+            const logicApps = await response.json();
+            tableBody.innerHTML = "";
+            select.innerHTML = "";
+
+            if (logicApps.length === 0) {
+                tableBody.innerHTML = "<tr><td colspan='4'>Aucune Logic App Standard trouvée.</td></tr>";
+                const option = document.createElement('option');
+                option.textContent = 'Aucune Logic App Standard trouvée.';
+                option.disabled = true;
+                select.appendChild(option);
+                return;
+            }
+
+            logicApps.forEach(app => {
+                // Remplir tableau
+                const row = `
+                    <tr>
+                        <td>${app.name}</td>
+                        <td>${app.resourceGroup}</td>
+                        <td>${app.location}</td>
+                        <td>${app.kind}</td>
+                    </tr>`;
+                tableBody.innerHTML += row;
+
+                // Remplir select
+                const option = document.createElement('option');
+                option.value = app.name; // ou autre identifiant unique si tu en as un
+                option.textContent = `${app.name} (RG: ${app.resourceGroup})`;
+                select.appendChild(option);
+            });
+        } catch (error) {
+            console.error("Erreur :", error);
+            errorMessage.classList.remove("d-none");
+            errorMessage.textContent = "Erreur lors du chargement des Logic Apps : " + error.message;
+            tableBody.innerHTML = "<tr><td colspan='4'>Erreur lors du chargement</td></tr>";
+
+            select.innerHTML = '';
+            const option = document.createElement('option');
+            option.textContent = 'Erreur lors du chargement';
+            option.disabled = true;
+            select.appendChild(option);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', fetchLogicAppsStandard);
+</script>
+
+@if (TempData["LogicAppStandardSelected"] != null)
+{
+    <div class="alert alert-success mt-3">
+        Logic App Standard sélectionnée : <strong>@TempData["LogicAppStandardSelected"]</strong>.
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger mt-3">
+        @TempData["ErrorMessage"]
+    </div>
+}

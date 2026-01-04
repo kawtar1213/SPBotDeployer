@@ -240,6 +240,18 @@
       <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"uzgzq5mj6r"},{"Name":"integrity","Value":"sha256-yu5Uuvo6hws/QPRlnPuZoTwkoU0YnGuIyF6vNesTXbw="},{"Name":"label","Value":"_content/MonApplicationAzure/images/immm.png"}]]]></EndpointProperties>
       <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"145558"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u0022yu5Uuvo6hws/QPRlnPuZoTwkoU0YnGuIyF6vNesTXbw=\u0022"},{"Name":"Last-Modified","Value":"Mon, 26 May 2025 08:50:26 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MonApplicationAzure/images/loading.1lvji4qonm.gif">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\loading.gif'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"1lvji4qonm"},{"Name":"integrity","Value":"sha256-pajizNSsXmJXBsYmI8ij0oNXyXQUeobl0gD0M4b6S3M="},{"Name":"label","Value":"_content/MonApplicationAzure/images/loading.gif"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"768768"},{"Name":"Content-Type","Value":"image/gif"},{"Name":"ETag","Value":"\u0022pajizNSsXmJXBsYmI8ij0oNXyXQUeobl0gD0M4b6S3M=\u0022"},{"Name":"Last-Modified","Value":"Wed, 25 Jun 2025 14:20:25 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MonApplicationAzure/images/loading.gif">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\loading.gif'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-pajizNSsXmJXBsYmI8ij0oNXyXQUeobl0gD0M4b6S3M="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=3600, must-revalidate"},{"Name":"Content-Length","Value":"768768"},{"Name":"Content-Type","Value":"image/gif"},{"Name":"ETag","Value":"\u0022pajizNSsXmJXBsYmI8ij0oNXyXQUeobl0gD0M4b6S3M=\u0022"},{"Name":"Last-Modified","Value":"Wed, 25 Jun 2025 14:20:25 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/MonApplicationAzure/images/logo-smartbot.9sayylaunv.png">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\logo-smartbot.png'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
@@ -1024,13 +1036,13 @@
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\MonApplicationAzure.tu1hj63f5b.bundle.scp.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-pd6G25k/6ismuUbznOHiofguzca5ETL0LvnPq60LI2o="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1137"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022pd6G25k/6ismuUbznOHiofguzca5ETL0LvnPq60LI2o=\u0022"},{"Name":"Last-Modified","Value":"Mon, 02 Jun 2025 08:14:19 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1137"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022pd6G25k/6ismuUbznOHiofguzca5ETL0LvnPq60LI2o=\u0022"},{"Name":"Last-Modified","Value":"Sat, 21 Jun 2025 22:07:18 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/MonApplicationAzure/MonApplicationAzure.tu1hj63f5b.bundle.scp.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\MonApplicationAzure.tu1hj63f5b.bundle.scp.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"tu1hj63f5b"},{"Name":"integrity","Value":"sha256-pd6G25k/6ismuUbznOHiofguzca5ETL0LvnPq60LI2o="},{"Name":"label","Value":"_content/MonApplicationAzure/MonApplicationAzure.bundle.scp.css"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1137"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022pd6G25k/6ismuUbznOHiofguzca5ETL0LvnPq60LI2o=\u0022"},{"Name":"Last-Modified","Value":"Mon, 02 Jun 2025 08:14:19 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1137"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022pd6G25k/6ismuUbznOHiofguzca5ETL0LvnPq60LI2o=\u0022"},{"Name":"Last-Modified","Value":"Sat, 21 Jun 2025 22:07:18 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
   </ItemGroup>
 </Project>

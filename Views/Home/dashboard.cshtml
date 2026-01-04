@@ -2,16 +2,20 @@
     ViewData["Title"] = "Déploiement Bot - Étapes";
     Layout = null;
 }
+@model MonApplicationAzure.Models.CreateResourceModel
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8" />
-    <title>@ViewData["Title"]</title>
+    
    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="~/css/timeline.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 
 </head>
 <body>
@@ -29,31 +33,27 @@
 
 
 <div class="container d-flex mt-5">
-    <!-- Timeline -->
-    <div class="timeline me-5">
-        <div class="timeline-step active validated" id="timeline-step-1">
-            <div class="timeline-icon"><i class="fa-solid fa-clipboard-check"></i></div>
-            <div class="timeline-content"><strong>Etape 1</strong><br />Sélection du Bot</div>
-        </div>
-        <div class="timeline-step" id="timeline-step-2">
-            <div class="timeline-icon"><i class="fa-solid fa-cogs"></i></div>
-            <div class="timeline-content"><strong>Etape 2</strong><br />Création des ressources</div>
-        </div>
-        <div class="timeline-step" id="timeline-step-3">
-            <div class="timeline-icon"><i class="fa-solid fa-share-alt"></i></div>
-            <div class="timeline-content"><strong>Etape 3</strong><br />Choix du site SharePoint</div>
-        </div>
-        <div class="timeline-step" id="timeline-step-4">
-            <div class="timeline-icon"><i class="fa-solid fa-rocket"></i></div>
-            <div class="timeline-content"><strong>Etape 4</strong><br />Déploiement</div>
-        </div>
-    </div>
+    <!-- Timeline stylisée -->
+<div class="timeline me-5">
+  <div class="timeline-step active validated" id="timeline-step-1">
+    <div class="timeline-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+    <div class="timeline-content"><strong>Étape 1</strong>Sélection du Bot</div>
+  </div>
+  <div class="timeline-step" id="timeline-step-2">
+    <div class="timeline-icon"><i class="fa-solid fa-cogs"></i></div>
+    <div class="timeline-content"><strong>Étape 2</strong>Création des ressources</div>
+  </div>
+  <div class="timeline-step" id="timeline-step-3">
+    <div class="timeline-icon"><i class="fa-solid fa-rocket"></i></div>
+    <div class="timeline-content"><strong>Étape 3</strong>Déploiement</div>
+  </div>
+</div>
 
 
 
-<div class="content-area flex-grow-1" id="content-step-1"> 
-    <h1 class="title-centered">Sélection du Bot</h1>
-
+<div class="content-area flex-grow-1" id="content-step-1">
+  
+    <h2 style="text-align: center;">Sélection du Bot</h2>
 
 <!-- Barre de recherche -->
 <div class="bot-search text-center">
@@ -75,13 +75,7 @@
     <div class="bot-description">Bot pour interroger des documents SharePoint</div>
   </label>
 </div>       
-<div class="bot-option">
-  <input type="radio" name="bot" value="SmartBot" id="SmartBot" class="input" >
-  <label for="SmartBot" class="bot-info">
-    <div class="bot-title">SmartBot</div>
-    <div class="bot-description">Bot pour interroger des documents SharePoint</div>
-  </label>
-</div>
+
 
         <!-- Vous pouvez ajouter d'autres bots ici de la même façon -->
         <!-- <div class="bot-option">...</div> -->
@@ -112,9 +106,9 @@
 .button-34 {
   display: block;
   margin: 20px auto; /* Auto horizontal + 20px vertical */
-  background: rgb(44, 8, 249);
+  background: #007bff;
   border-radius: 999px;
-  box-shadow: rgb(44, 8, 249) 0 10px 20px -10px;
+  box-shadow: #007bff;
   box-sizing: border-box;
   color: #FFFFFF;
   cursor: pointer;
@@ -157,6 +151,63 @@
 }
 
 
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding-left: 1rem;
+    position: relative;
+    border-left: 3px solid #0d6efd; /* ligne verticale bleue */
+    margin-top: 2rem;
+  }
+
+  .timeline-step {
+    position: relative;
+    margin-bottom: 2rem;
+    padding-left: 2rem;
+  }
+
+  .timeline-step::before {
+    content: '';
+    position: absolute;
+    left: -11px;
+    top: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #adb5bd;
+    border: 3px solid white;
+    z-index: 1;
+    box-shadow: 0 0 0 3px #dee2e6;
+  }
+
+  .timeline-step.active::before {
+    background-color: #0d6efd; /* step active en bleu */
+    box-shadow: 0 0 0 3px #0d6efd22;
+  }
+
+  .timeline-step.validated::before {
+    background-color: #198754; /* step validée en vert */
+    box-shadow: 0 0 0 3px #19875422;
+  }
+
+  .timeline-icon {
+    font-size: 1.25rem;
+    color: #0d6efd;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-content {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 1rem;
+    color: #343a40;
+  }
+
+  .timeline-content strong {
+    display: block;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+  }
     .stepper {
   display: flex;
   justify-content: space-between;
@@ -223,12 +274,7 @@
     position: relative;
 }
 
-.substep {
-    padding: 15px;
-    border-left: 4px solid rgb(44, 8, 249);
-    background-color: #f9f9f9;
-    border-radius: 8px;
-}
+
 
 .timeline-step {
     position: relative;
@@ -244,7 +290,7 @@
     transform: translateY(-50%);
     width: 48px;
     height: 48px;
-    background: linear-gradient(145deg, rgb(44, 8, 249), rgb(65, 110, 233));
+    background: #007bff;
     color: white;
     border-radius: 50%;
     display: flex;
@@ -256,13 +302,13 @@
 }
 
 .timeline-step.active .timeline-icon {
-    box-shadow: 0 0 20px rgb(44, 8, 249);
+    box-shadow: 0 0 20px #007bff;
 }
 
 .timeline-step.validated .timeline-icon {
-    background:rgb(44, 8, 249);
+    background:#007bff;
     color: #1a0050;
-    box-shadow: 0 0 12px rgb(44, 8, 249);
+    box-shadow: 0 0 12px #007bff;
 }
 
 .timeline-step .timeline-content {
@@ -355,7 +401,7 @@ width: 100%;
 }
 h1.title-centered {
 
-color:rgb(44, 8, 249);
+color:#007bff;
 margin-bottom: 30px;
 }
 .bot-search {
@@ -379,7 +425,7 @@ margin-bottom: 30px;
 }
 
 .search-bar:focus {
-  border-color: rgb(44, 8, 249);
+  border-color: #007bff;
 }
 
 .search-icon {
@@ -387,7 +433,7 @@ margin-bottom: 30px;
   right: 15px;
   top: 50%;
   transform: translateY(-50%);
-  color: rgb(44, 8, 249);
+  color: #007bff;
   font-size: 18px;
   pointer-events: none; /* Laisse le champ cliquable même sous l’icône */
 }
@@ -413,7 +459,7 @@ flex: 1;
 .bot-title {
 font-weight: bold;
 margin-bottom: 5px;
-color:rgb(44, 8, 249);
+color:#007bff;
 }
 
 .bot-description {
@@ -500,8 +546,8 @@ font-size: 16px;
 background-color: inherit;
 border-radius: 100px;
 font-weight: 600;
-color: rgb(44, 8, 249);
-box-shadow: 0 0 0 2px rgb(44, 8, 249);
+color: #007bff;
+box-shadow: 0 0 0 2px #007bff;
 cursor: pointer;
 overflow: hidden;
 transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
@@ -510,7 +556,7 @@ transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
 .animated-button svg {
 position: absolute;
 width: 24px;
-fill: rgb(44, 8, 249);
+fill: #007bff;
 z-index: 9;
 transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -530,7 +576,7 @@ left: 50%;
 transform: translate(-50%, -50%);
 width: 20px;
 height: 20px;
-background-color: rgb(44, 8, 249);
+background-color: #007bff;
 border-radius: 50%;
 opacity: 0;
 transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
@@ -567,7 +613,7 @@ fill: #212121;
 
 .animated-button:active {
 scale: 0.95;
-box-shadow: 0 0 0 4px rgb(44, 8, 249);
+box-shadow: 0 0 0 4px #007bff;
 }
 
 .animated-button:hover .circle {
@@ -575,9 +621,382 @@ width: 220px;
 height: 220px;
 opacity: 1;
 }
+
+
+body{
+	margin:0;
+	color:#020f58;
+
+}
+
+.login-box{
+	width:100%;
+	margin:auto;
+	max-width:525px;
+	min-height:525px;
+	position:relative;
+	background-color: rgb(243, 247, 250);
+}
+.login-snip{
+	width:100%;
+	height:100%;
+	position:absolute;
+	padding:30px 70px 50px 70px;
+	
+}
+.login-snip .login,
+.login-snip .sign-up-form{
+	top:0;
+	left:0;
+	right:0;
+	bottom:0;
+	position:absolute;
+	transform:rotateY(180deg);
+	backface-visibility:hidden;
+	transition:all .4s linear;
+}
+.login-snip .sign-in,
+.login-snip .sign-up,
+.login-space .group .check{
+	display:none;
+}
+
+.login-snip .tab{
+	font-size:22px;
+	margin-right:15px;
+	padding-bottom:5px;
+	margin:0 15px 10px 0;
+	display:inline-block;
+	border-bottom:2px solid transparent;
+}
+.login-snip .sign-in:checked + .tab,
+.login-snip .sign-up:checked + .tab{
+	color:#000000;
+	border-color:#0948b5;
+}
+.login-space{
+	min-height:345px;
+	position:relative;
+	perspective:1000px;
+	transform-style:preserve-3d;
+}
+.login-space .group{
+	margin-bottom:15px;
+}
+.login-space .group .input {
+    color:rgb(0, 0, 0);
+    display:block;
+    width:100%;
+}
+.login-space .group .label,
+
+.login-space .group .button{
+	width:100%;
+	color:rgb(255, 255, 255);
+	display:block;
+}
+.login-space .group .input,
+.login-space .group .button{
+	border:none;
+	padding:15px 20px;
+	border-radius:25px;
+	background:rgba(1, 12, 33, 0.1);
+}
+.login-space .group input[data-type="password"]{
+	text-security:circle;
+	-webkit-text-security:circle;
+}
+.login-space .group .label{
+	color:#000000;
+	font-size:12px;
+}
+.login-space .group .button{
+	background:#1161ee;
+}
+.login-space .group label .icon{
+	width:15px;
+	height:15px;
+	border-radius:2px;
+	position:relative;
+	display:inline-block;
+	background:rgba(255,255,255,.1);
+}
+.login-space .group label .icon:before,
+.login-space .group label .icon:after{
+	content:'';
+    
+	width:10px;
+	height:2px;
+	background:#fff;
+	position:absolute;
+	transition:all .2s ease-in-out 0s;
+}
+.login-space .group label .icon:before{
+	left:3px;
+	width:5px;
+	bottom:6px;
+	transform:scale(0) rotate(0);
+}
+.login-space .group label .icon:after{
+	top:6px;
+	right:0;
+	transform:scale(0) rotate(0);
+}
+.login-space .group .check:checked + label{
+	color:#000000;
+}
+.login-space .group .check:checked + label .icon{
+	background:#1161ee;
+}
+.login-space .group .check:checked + label .icon:before{
+	transform:scale(1) rotate(45deg);
+    color:#000000;
+}
+.login-space .group .check:checked + label .icon:after{
+	transform:scale(1) rotate(-45deg);
+    color:#000000;
+}
+.login-snip .sign-in:checked + .tab + .sign-up + .tab + .login-space .login{
+	transform:rotate(0);
+}
+.login-snip .sign-up:checked + .tab + .login-space .sign-up-form{
+	transform:rotate(0);
+}
+
+*,:after,:before{box-sizing:border-box}
+.clearfix:after,.clearfix:before{content:'';display:table}
+.clearfix:after{clear:both;display:block}
+a{color:inherit;text-decoration:none}
+
+
+.hr{
+	height:2px;
+	margin:60px 0 50px 0;
+	background:#020f58;
+}
+.foot{
+	text-align:center;
+}
+.card{
+	width: 500px;
+	
+}
+
+::placeholder{
+color: #b3b3b3;
+} 
+
 </style>
 </div>
 
+
+
+<style>
+  
+.alert>.start-icon {
+    margin-right: 0;
+    min-width: 20px;
+    text-align: center;
+}
+
+.alert>.start-icon {
+    margin-right: 5px;
+}
+
+.greencross
+{
+  font-size:18px;
+      color: #25ff0b;
+    text-shadow: none;
+}
+
+.alert-simple.alert-success
+{
+  border: 1px solid rgba(36, 241, 6, 0.46);
+    background-color: rgba(7, 149, 66, 0.12156862745098039);
+    box-shadow: 0px 0px 2px #259c08;
+    color: #0ad406;
+  text-shadow: 2px 1px #00040a;
+  transition:0.5s;
+  cursor:pointer;
+}
+.alert-success:hover{
+  background-color: rgba(7, 149, 66, 0.35);
+  transition:0.5s;
+}
+.alert-simple.alert-info
+{
+  border: 1px solid rgba(6, 44, 241, 0.46);
+    background-color: rgba(7, 73, 149, 0.12156862745098039);
+    box-shadow: 0px 0px 2px #0396ff;
+    color: #0396ff;
+  text-shadow: 2px 1px #00040a;
+  transition:0.5s;
+  cursor:pointer;
+}
+
+.alert-info:hover
+{
+  background-color: rgba(7, 73, 149, 0.35);
+  transition:0.5s;
+}
+
+.blue-cross
+{
+  font-size: 18px;
+    color: #0bd2ff;
+    text-shadow: none;
+}
+
+.alert-simple.alert-warning
+{
+      border: 1px solid rgba(241, 142, 6, 0.81);
+    background-color: rgba(220, 128, 1, 0.16);
+    box-shadow: 0px 0px 2px #ffb103;
+    color: #ffb103;
+    text-shadow: 2px 1px #00040a;
+  transition:0.5s;
+  cursor:pointer;
+}
+
+.alert-warning:hover{
+  background-color: rgba(220, 128, 1, 0.33);
+  transition:0.5s;
+}
+
+.warning
+{
+      font-size: 18px;
+    color: #ffb40b;
+    text-shadow: none;
+}
+
+.alert-simple.alert-danger
+{
+  border: 1px solid rgba(241, 6, 6, 0.81);
+    background-color: rgba(220, 17, 1, 0.16);
+    box-shadow: 0px 0px 2px #ff0303;
+    color: #ff0303;
+    text-shadow: 2px 1px #00040a;
+  transition:0.5s;
+  cursor:pointer;
+}
+
+.alert-danger:hover
+{
+     background-color: rgba(220, 17, 1, 0.33);
+  transition:0.5s;
+}
+
+.danger
+{
+      font-size: 18px;
+    color: #ff0303;
+    text-shadow: none;
+}
+
+.alert-simple.alert-primary
+{
+  border: 1px solid rgba(6, 241, 226, 0.81);
+    background-color: rgba(1, 204, 220, 0.16);
+    box-shadow: 0px 0px 2px #03fff5;
+    color: #03d0ff;
+    text-shadow: 2px 1px #00040a;
+  transition:0.5s;
+  cursor:pointer;
+}
+
+.alert-primary:hover{
+  background-color: rgba(1, 204, 220, 0.33);
+   transition:0.5s;
+}
+
+.alertprimary
+{
+      font-size: 18px;
+    color: #03d0ff;
+    text-shadow: none;
+}
+
+.square_box {
+    position: absolute;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+    border-top-left-radius: 45px;
+    opacity: 0.302;
+}
+
+.square_box.box_three {
+    background-image: -moz-linear-gradient(-90deg, #290a59 0%, #3d57f4 100%);
+    background-image: -webkit-linear-gradient(-90deg, #290a59 0%, #3d57f4 100%);
+    background-image: -ms-linear-gradient(-90deg, #290a59 0%, #3d57f4 100%);
+    opacity: 0.059;
+    left: -80px;
+    top: -60px;
+    width: 500px;
+    height: 500px;
+    border-radius: 45px;
+}
+
+.square_box.box_four {
+    background-image: -moz-linear-gradient(-90deg, #290a59 0%, #3d57f4 100%);
+    background-image: -webkit-linear-gradient(-90deg, #290a59 0%, #3d57f4 100%);
+    background-image: -ms-linear-gradient(-90deg, #290a59 0%, #3d57f4 100%);
+    opacity: 0.059;
+    left: 150px;
+    top: -25px;
+    width: 550px;
+    height: 550px;
+    border-radius: 45px;
+}
+
+.alert:before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: calc(100% - 44px);
+    border-left: 1px solid;
+    border-right: 2px solid;
+    border-bottom-right-radius: 3px;
+    border-top-right-radius: 3px;
+    left: 0;
+    top: 50%;
+    transform: translate(0,-50%);
+      height: 20px;
+}
+
+.fa-times
+{
+-webkit-animation: blink-1 2s infinite both;
+	        animation: blink-1 2s infinite both;
+}
+
+
+@@keyframes blink-1 {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
+@@keyframes blink-1 {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
+
+</style>
 <script>
     // Filtrer les bots en fonction de la recherche
     document.getElementById('botSearchInput').addEventListener('keyup', function () {
@@ -598,77 +1017,638 @@ opacity: 1;
 
 
     <div class="content-area flex-grow-1 d-none" id="content-step-2">
-        <h1 class="title-centered"> Création des ressources</h1>
-        <div class="stepper mb-5" id="stepper">
-          <div class="step" data-step="0">1</div>
-          <div class="step" data-step="1">2</div>
-          <div class="step" data-step="2">3</div>
-          <div class="step" data-step="3">4</div>
-          <div class="step" data-step="4">5</div>
-          <div class="step" data-step="5">6</div>
-         <div class="step" data-step="6">7</div>
-       </div>
-        <div id="substeps">
-             <div class="substep" id="substep-0">               
-             <h2>Créer une Key Vault</h2>
-             <form class="signup-form" asp-action="CreateResources" asp-controller="Resource" method="post">
-             <label for="serviceName">Nom de la Clé</label>
-             <input type="text" id="serviceName" name="serviceName" required />
-             <label for="serviceTypeDisplay">Type de service</label>
-             <input type="text" id="serviceTypeDisplay" value="KeyVault" disabled />
-             <input type="hidden" name="serviceType" value="KeyVault" />
-             <label for="sku">SKU (Tarification)</label>
-             <input type="text" id="sku" name="sku" placeholder="Standard" required />
-             <label for="location">Région</label>
-             <input type="text" id="location" name="location" placeholder="Francecentral" required />
-             <button class="button-34" role="button" type="submit">
-              <span>Créer</span>
-     </button>
-</form>
+     @{
+    var stepStatus = new List<(string Id, string Label, bool IsVisible)> {
+        ("substep-1", "Resource Group", true),
+        ("substep-2", "Key Vault", Context.Session.GetString("ResourceGroupSelected") == "true"),
+        ("substep-3", "OpenAI", Context.Session.GetString("KeyVaultSelected") == "true"),
+        ("substep-4", "Deploy Model", Context.Session.GetString("OpenAiResourceSelected") == "true"),
+        ("substep-5", "AI Search", Context.Session.GetString("ModelDeployed") == "true"),
+        ("substep-6", "Create Index", Context.Session.GetString("AISearchResourceSelected") == "true"),
+        ("substep-7", "Blob Storage", Context.Session.GetString("IndexCreated") == "true"),
+        ("substep-8", "App Plan", Context.Session.GetString("BlobStorageSelected") == "true"),
+        ("substep-9", "SharePoint", Context.Session.GetString("AppServicePlanSelected") == "true"),
+        ("substep-10", "Logic App", Context.Session.GetString("SharePointConfigured") == "true"),
 
-@if (TempData["ErrorMessage"] != null)
+    };
+
+    int currentStepIndex = stepStatus.FindLastIndex(s => s.IsVisible);
+
+// Forcer la dernière substep comme validée si Logic App créée
+if (Context.Session.GetString("LogicAppCreated") == "true")
 {
-    <div class="alert alert-danger mt-3">@TempData["ErrorMessage"]</div>
+    currentStepIndex = stepStatus.Count - 1;
 }
+
+    var stepLabels = stepStatus.Select(s => s.Label).ToList();
+}
+
+<h2 style="text-align: center;">Création des ressources</h2>
+
+<style>
+  .stepper-wrapper {
+    font-family: Arial, sans-serif;
+    margin: 50px auto 20px;
+    display: flex;
+    justify-content: space-between;
+    max-width: 1000px;
+    padding: 0 20px;
+    position: relative;
+  }
+
+  .stepper-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .stepper-item::before,
+  .stepper-item::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    border-bottom: 2px solid #ccc;
+    width: 100%;
+    z-index: 1;
+  }
+
+  .stepper-item::before {
+    left: -50%;
+  }
+
+  .stepper-item::after {
+    left: 50%;
+  }
+
+  .stepper-item:first-child::before,
+  .stepper-item:last-child::after {
+    content: none;
+  }
+
+  .step-counter {
+    position: relative;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    background-color: #ccc;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: white;
+  }
+
+  .stepper-item.active .step-counter {
+    background-color: #007bff;
+  }
+
+  .stepper-item.completed .step-counter {
+    background-color: #4bb543;
+  }
+
+  .stepper-item.completed::after {
+    border-bottom: 2px solid #4bb543;
+    z-index: 2;
+  }
+ .form-title {
+  margin-bottom: 2rem; /* espace entre le titre et les onglets */
+  text-align: center;
+  padding-top: 1rem; /* optionnel : espace en haut du titre */
+}
+
+.form-title h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+
+  .step-name {
+    margin-top: 5px;
+    font-size: 12px;
+    max-width: 80px;
+    line-height: 1.2;
+  }
+
+  @@media (max-width: 768px) {
+    .step-name {
+      font-size: 10px;
+    }
+
+    .step-counter {
+      width: 30px;
+      height: 30px;
+      font-size: 12px;
+    }
+  }
+</style>
+
+<div class="stepper-wrapper" id="stepper"></div>
+
+<script>
+    const stepLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(stepLabels));
+    const currentStepIndex = @currentStepIndex;
+
+    const stepper = document.getElementById("stepper");
+
+    stepLabels.forEach((label, index) => {
+        const step = document.createElement("div");
+        step.className = "stepper-item";
+        if (index < currentStepIndex) step.classList.add("completed");
+        if (index === currentStepIndex) step.classList.add("active");
+
+        const counter = document.createElement("div");
+        counter.className = "step-counter";
+        counter.textContent = index < currentStepIndex ? "✔" : index + 1;
+
+        const name = document.createElement("div");
+        name.className = "step-name";
+        name.textContent = label;
+
+        step.appendChild(counter);
+        step.appendChild(name);
+
+        stepper.appendChild(step);
+    });
+</script>
+
+
+<div class="stepper-wrapper" id="stepper"></div>
+
+<script>
+    const stepLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(stepLabels));
+    const currentStepIndex = @currentStepIndex;
+
+    const stepper = document.getElementById("stepper");
+
+    stepLabels.forEach((label, index) => {
+        const step = document.createElement("div");
+        step.className = "step" + (index <= currentStepIndex ? " completed" : "");
+
+        const circle = document.createElement("div");
+        circle.className = "circle";
+        circle.innerText = index < currentStepIndex ? "✔" : index + 1;
+
+        const labelEl = document.createElement("div");
+        labelEl.className = "step-label";
+        labelEl.innerText = label;
+
+        step.appendChild(circle);
+        step.appendChild(labelEl);
+
+        stepper.appendChild(step);
+    });
+</script>
+
+
+        <div id="substeps">
+         <div class="row substep mt-4" id="substep-1">
+  <div class="col-md-6 mx-auto p-0">
+    <div class="card">
+      <div class="login-box">
+        <div class="login-snip">
+          <!-- Boutons radio -->
+           <div class="form-title">
+             <h3>Groupe de ressources</h3>
+           </div>
+          <input id="tab-1" type="radio" name="tab" class="sign-in" checked>
+          <label for="tab-1" class="tab">Choisir existant</label>
+
+          <input id="tab-2" type="radio" name="tab" class="sign-up">
+          <label for="tab-2" class="tab">Créer nouveau </label>
+    
+          <div class="login-space">
+            <!-- Formulaire groupe existant -->
+            <div id="existingGroupForm" >
+              <form asp-action="SelectResourceGroup" asp-controller="Resource" method="post">
+                <div class="group">
+                  <label for="resourceGroup" class="label">Choisir un groupe de ressources</label>
+                  <select id="resourceGroup" name="selectedResourceGroup" class="input">
+                    <option value="">Chargement...</option>
+                  </select>
+                </div>
+                <div class="group">
+                  <input type="submit" class="button-34 mt-2" value="Utiliser ce groupe">
+                </div>
+              </form>
             </div>
 
-            <div class="substep mt-4 @(TempData["KeyVaultCreated"]?.ToString() == "true" ? "" : "d-none")" id="substep-1">
-                
-                <h2>Créer une ressource OpenAI</h2>
-                    <form class="signup-form" asp-action="CreateResources" asp-controller="Resource" method="post">
-                            <label for="serviceName" >Nom du service</label>
-                            <input type="text"  id="serviceName" name="serviceName" required />
-                            <label for="serviceType" >Type de service</label>
-                            <input type="text"  id="serviceTypeDisplay" value="Azure OpenAI" disabled>
-                            <input type="hidden" name="serviceType" value="OpenAI">
-                            <label for="sku" >SKU (Tarification)</label>
-                            <input type="text" id="sku" name="sku" placeholder="S0" required />
-                            <label for="location">Région</label>
-                            <input type="text"  id="location" name="location" placeholder="East US" required />
-                            <button class="button-34" role="button" type="submit">
-                            <span>Créer</span>   
-                    </form>
-                    @if (TempData["ErrorMessage"] != null)
-                    {
-                        <div class="alert alert-danger mt-3">@TempData["ErrorMessage"]</div>
-                    }
-            
-            </div>
-          
-    <div class="substep mt-4 @(TempData["OpenAICreated"]?.ToString() == "true" ? "" : "d-none")" id="substep-2">
-    <H2>Déployer un modèle OpenAI</H2>
+            <!-- Formulaire création groupe -->
+            <div id="newGroupForm" style="display: none;" >
 
+              <form asp-action="CreateResourceGroup" asp-controller="Resource" method="post">
+                <div class="group">
+                  <label for="newResourceGroupName" class="label">Nom du groupe</label>
+                  <input type="text" id="newResourceGroupName" name="resourceGroupName" required class="input" placeholder="Nom du groupe">
+                </div>
+                <div class="group">
+                  <label for="location" class="label">Emplacement</label>
+                  <input type="text" id="location" name="location" required class="input" placeholder="ex: francecentral">
+                </div>
+                <div class="group">
+                  <input type="submit" class="button-34 mt-2" value="Créer">
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Script JavaScript -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const tab1 = document.getElementById("tab-1");
+    const tab2 = document.getElementById("tab-2");
+    const existingForm = document.getElementById("existingGroupForm");
+    const newForm = document.getElementById("newGroupForm");
+
+    function toggleForm() {
+      if (tab1.checked) {
+        existingForm.style.display = "block";
+        newForm.style.display = "none";
+      } else if (tab2.checked) {
+        existingForm.style.display = "none";
+        newForm.style.display = "block";
+      }
+    }
+
+    // Écouter les changements
+    tab1.addEventListener('change', toggleForm);
+    tab2.addEventListener('change', toggleForm);
+
+    // Afficher le bon formulaire au chargement
+    toggleForm();
+
+    // Charger dynamiquement les groupes de ressources
+    fetch('/Resource/GetResourceGroups')
+      .then(response => response.json())
+      .then(data => {
+        const select = document.getElementById('resourceGroup');
+        select.innerHTML = "";
+        data.forEach(name => {
+          const option = document.createElement("option");
+          option.value = name;
+          option.textContent = name;
+          select.appendChild(option);
+        });
+      })
+      .catch(err => {
+        console.error("Erreur lors du chargement des groupes de ressources :", err);
+        const select = document.getElementById('resourceGroup');
+        select.innerHTML = '<option value="">Erreur de chargement</option>';
+      });
+  });
+</script>
+<div class="row substep mt-4 @(Context.Session.GetString("ResourceGroupSelected") == "true" ? "" : "d-none")" id="substep-2">
+  <div class="col-md-6 mx-auto p-0">
+    <div class="card">
+      <div class="login-box">
+        <div class="login-snip">
+          <!-- Radios invisibles -->
+           <div class="form-title">
+             <h3>Coffre de clés</h3>
+           </div>
+          <input id="tab-kv-1" type="radio"name="tab" class="sign-in" checked>
+          <label for="tab-kv-1" class="tab">Choisir existant</label>
+
+          <input id="tab-kv-2" type="radio" name="tab" class="sign-in">
+          <label for="tab-kv-2" class="tab">Créer nouveau</label>
+
+          <div class="login-space">
+            <!-- Formulaire Key Vault existante -->
+            <div id="existingKVForm">
+              <form asp-action="SelectKeyVault" asp-controller="Resource" method="post">
+                <div class="group">
+                  <label for="existingKeyVault" class="label">Sélectionner un offre de clés existant</label>
+                  <select id="existingKeyVault" name="selectedKeyVault" class="input">
+                    <option value="">Chargement...</option>
+                  </select>
+                </div>
+                <div class="group">
+                  <input type="submit" class="button-34 mt-2" value="Utiliser cette Key Vault">
+                </div>
+              </form>
+            </div>
+
+            <!-- Formulaire création Key Vault -->
+            <div id="newKVForm" style="display: none;">
+              <form asp-action="CreateResources" asp-controller="Resource" method="post">
+                <div class="group">
+                  <label class="label">Nom de la ressource</label>
+                  <input asp-for="ServiceName" class="input" required placeholder="Nom du Key Vault" />
+                </div>
+                <div class="group">
+                  <label class="label">Type de service</label>
+                  <input asp-for="ServiceType" class="input" value="KeyVault" readonly />
+                </div>
+                <div class="group">
+                  <label class="label">SKU</label>
+                  <input asp-for="Sku" class="input" placeholder="Standard" required />
+                </div>
+                <div class="group">
+                  <label class="label">Région</label>
+                  <input asp-for="Location" class="input" placeholder="francecentral" required />
+                </div>
+                <div class="group">
+                  <input type="submit" class="button-34 mt-2" value="Créer">
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const tab1 = document.getElementById("tab-kv-1");
+    const tab2 = document.getElementById("tab-kv-2");
+    const existingKVForm = document.getElementById("existingKVForm");
+    const newKVForm = document.getElementById("newKVForm");
+
+    function toggleKVForm() {
+      if (tab1.checked) {
+        existingKVForm.style.display = "block";
+        newKVForm.style.display = "none";
+      } else {
+        existingKVForm.style.display = "none";
+        newKVForm.style.display = "block";
+      }
+    }
+
+    // Events
+    tab1.addEventListener('change', toggleKVForm);
+    tab2.addEventListener('change', toggleKVForm);
+
+    toggleKVForm(); // au chargement
+
+    // Chargement des Key Vaults existantes
+    fetch('/Resource/GetAllKeyVaults')
+      .then(res => res.json())
+      .then(data => {
+        const select = document.getElementById('existingKeyVault');
+        select.innerHTML = ""; // vider "Chargement..."
+        data.forEach(kv => {
+          const option = document.createElement('option');
+          option.value = kv;
+          option.textContent = kv;
+          select.appendChild(option);
+        });
+      })
+      .catch(err => console.error('Erreur chargement Key Vaults:', err));
+  });
+</script>
+
+<div class="substep row mt-4 @(Context.Session.GetString("KeyVaultSelected") == "true" ? "" : "d-none")" id="substep-3">
+  <div class="col-md-6 mx-auto p-0">
+    <div class="card">
+      <div class="login-box">
+        <div class="login-snip">
+            <div class="form-title">
+             <h3>Ressource OpenAI</h3>
+           </div>
+          <!-- Radios -->
+          <input id="tab-openai-1" type="radio" name="tab-openai" class="sign-in" checked>
+          <label for="tab-openai-1" class="tab">Choisir existante</label>
+
+          <input id="tab-openai-2" type="radio" name="tab-openai" class="sign-in">
+          <label for="tab-openai-2" class="tab">Créer nouvelle</label>
+
+          <div class="login-space">
+
+            <!-- Formulaire OpenAI existante -->
+            <div id="existingOpenAIForm">
+              <form asp-action="SelectOpenAi" asp-controller="Resource" method="post">
+                <div class="group">
+                  <label for="existingOpenAiResource" class="label">Sélectionner une ressource OpenAI existante</label>
+                  <select id="existingOpenAiResource" name="selectedOpenAiResource" class="input">
+                    <option value="">Chargement...</option>
+                  </select>
+                </div>
+                <div class="group">
+                  <input type="submit" class="button-34 mt-2" value="Utiliser cette ressource">
+                </div>
+              </form>
+            </div>
+
+            <!-- Formulaire création OpenAI -->
+            <div id="newOpenAIForm" style="display: none;">
+              <form asp-action="CreateResources" asp-controller="Resource" method="post">
+                <div class="group">
+                  <label class="label">Nom de la ressource</label>
+                  <input asp-for="ServiceName" class="input" required placeholder="Nom de la ressource" />
+                </div>
+                <div class="group">
+                  <label class="label">Type de service</label>
+                  <input asp-for="ServiceType" class="input" value="OpenAI" readonly />
+                </div>
+                <div class="group">
+                  <label class="label">SKU</label>
+                  <input asp-for="Sku" class="input" placeholder="S0" required />
+                </div>
+                <div class="group">
+                  <label class="label">Région</label>
+                  <input asp-for="Location" class="input" placeholder="eastus" required />
+                </div>
+                <div class="group">
+                  <input type="submit" class="button-34 mt-2" value="Créer">
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const tab1 = document.getElementById("tab-openai-1");
+    const tab2 = document.getElementById("tab-openai-2");
+    const existingOpenAIForm = document.getElementById("existingOpenAIForm");
+    const newOpenAIForm = document.getElementById("newOpenAIForm");
+
+    function toggleOpenAIForm() {
+      if (tab1.checked) {
+        existingOpenAIForm.style.display = "block";
+        newOpenAIForm.style.display = "none";
+      } else {
+        existingOpenAIForm.style.display = "none";
+        newOpenAIForm.style.display = "block";
+      }
+    }
+
+    // Events
+    tab1.addEventListener('change', toggleOpenAIForm);
+    tab2.addEventListener('change', toggleOpenAIForm);
+
+    toggleOpenAIForm(); // au chargement
+
+    // Chargement des ressources OpenAI existantes
+    fetch('/Resource/ListOpenAiResources')
+      .then(res => res.json())
+      .then(data => {
+        const select = document.getElementById('existingOpenAiResource');
+        select.innerHTML = ""; // vider "Chargement..."
+        if (data.length === 0) {
+          const option = document.createElement('option');
+          option.disabled = true;
+          option.textContent = "Aucune ressource trouvée.";
+          select.appendChild(option);
+          return;
+        }
+
+        const defaultOption = document.createElement('option');
+        defaultOption.textContent = 'Choisir une ressource...';
+        defaultOption.value = '';
+        select.appendChild(defaultOption);
+
+        data.forEach(resource => {
+          const option = document.createElement('option');
+          option.value = resource?.data?.name || resource?.name || '';
+          option.textContent = resource?.data?.name || resource?.name || 'Nom non disponible';
+          select.appendChild(option);
+        });
+      })
+      .catch(err => {
+        const select = document.getElementById('existingOpenAiResource');
+        select.innerHTML = `<option disabled>Erreur : ${err.message}</option>`;
+        console.error('Erreur chargement OpenAI:', err);
+      });
+  });
+</script>
+
+
+
+<div class="substep mt-4  @(Context.Session.GetString("KeyVaultSelected") == "true"  ? "" : "d-none")" id="substep-3">
+    
+
+    <div>
+        
+        
+    </div>
+
+    <!-- Formulaire pour ressource existante -->
+    <div id="existing-openai-container" class="mt-3">
+      
+    </div>
+
+    <!-- Formulaire pour création des ressources openai -->
+    <div id="new-openai-container" class="mt-4 d-none">
+        
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        
+    }
+</div>
+</div>
+<!-- SCRIPT JS -->
+<script>
+    function toggleOpenAiOption() {
+        const existingContainer = document.getElementById('existing-openai-container');
+        const newContainer = document.getElementById('new-openai-container');
+        const useExisting = document.getElementById('choose-openai-existing').checked;
+        existingContainer.classList.toggle('d-none', !useExisting);
+        newContainer.classList.toggle('d-none', useExisting);
+    }
+
+    async function fetchOpenAiResources() {
+        try {
+            const response = await fetch('/Resource/ListOpenAiResources');
+            if (!response.ok) {
+                throw new Error('Erreur HTTP ' + response.status);
+            }
+            const resources = await response.json();
+
+            const select = document.getElementById('existingOpenAiResource');
+            select.innerHTML = ''; // Nettoyer le select
+
+            if (resources.length === 0) {
+                const option = document.createElement('option');
+                option.textContent = 'Aucune ressource trouvée.';
+                option.disabled = true;
+                select.appendChild(option);
+                return;
+            }
+
+            const defaultOption = document.createElement('option');
+            defaultOption.textContent = 'Choisir une ressource...';
+            defaultOption.value = '';
+            select.appendChild(defaultOption);
+
+            resources.forEach(resource => {
+                const option = document.createElement('option');
+                option.value = resource?.data?.name || resource?.name || '';
+                option.textContent = resource?.data?.name || resource?.name || 'Nom non disponible';
+                select.appendChild(option);
+            });
+        } catch (error) {
+            const select = document.getElementById('existingOpenAiResource');
+            select.innerHTML = '';
+            const option = document.createElement('option');
+            option.textContent = 'Erreur : ' + error.message;
+            option.disabled = true;
+            select.appendChild(option);
+            console.error(error);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        toggleOpenAiOption();
+        fetchOpenAiResources();
+    });
+</script>
+
+    <div class="row substep mt-4 @(Context.Session.GetString("OpenAiResourceSelected") == "true"  ?"" : "d-none")" id="substep-4">
+    
+    <div class="col-md-6 mx-auto p-0">
+    <div class="card">
+    <div class="login-box">
+    <div class="login-snip">
+         <div class="form-title">
+             <h3>Déployer une modèle OpenAI</h3>
+           </div>
+    <div class="login-space">
         <form class="signup-form" asp-action="DeployOpenAIModel" asp-controller="Resource" method="post">
-             <label>Nom du service OpenAI</label>
-             <input type="text" name="serviceName" value="@TempData["OpenAIResourceName"]" />
-             <label>Nom du déploiement</label>
-             <input type="text" name="deploymentName" required />
-             <label>Nom du modèle</label>
-             <input type="text" name="modelName" required />
-             <label>Version du modèle</label>
-             <input type="text" name="modelVersion" required />
+            
+            
+            <div class="group">
+             <label  class="label" >Nom du service OpenAI</label>
+             <input type="text" class="input"  name="serviceName" value="@ViewBag.SelectedOpenAiName" />
+            </div>
+            <div class="group">
+             <label class="label">Nom du déploiement</label>
+             <input type="text"  class="input" name="deploymentName" required />
+            </div>
+            <div class="group">
+             <label class="label">Nom du modèle</label>
+             <input type="text" class="input"  name="modelName" required />
+            </div>
+             <div class="group">
+             <label class="label">Version du modèle</label>
+             <input type="text" class="input" name="modelVersion" required />
+            </div> 
+            <div class="group">
              <button class="button-34" role="button" type="submit">
-             <span>Déployer</span>   
+             <span>Déployer</span>  
+            </div>
         </form>
         @if (TempData["DeploymentError"] != null)
         {
@@ -676,137 +1656,678 @@ opacity: 1;
         }
 
         </div>
-        <div class="substep mt-4 @(TempData["ModelDeployed"]?.ToString() == "True" ? "" : "d-none")" id="substep-3">
-              <h2>Création de la ressource Azure AI Search</h2>
-                    <form class="signup-form" asp-action="CreateResources" asp-controller="Resource" method="post">
-                            <label for="serviceName" >Nom du service</label>
-                            <input type="text"  id="serviceName" name="serviceName" required />
-                          <label for="serviceType">Type de service</label>
-                          <input type="text" id="serviceTypeDisplay" value="Azure AI Search" disabled>
-                          <input type="hidden" name="serviceType" value="AISearch">
-                            <label for="sku" >SKU (Tarification)</label>
-                            <input type="text" id="sku" name="sku" placeholder="Basic" required />
-                            <label for="location" >Région</label>
-                            <input type="text"  id="location" name="location" placeholder="Central US" required />          
-                        <button class="button-34" role="button" type="submit">
-                            <span>Créer</span>   
-                    </form>
-                    @if (TempData["ErrorMessage"] != null)
-                    {
-                        <div class="alert alert-danger mt-3">@TempData["ErrorMessage"]</div>
-                    }
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    
+
+
+   <div class="row substep mt-4 @(Context.Session.GetString("ModelDeployed") == "true"  ?"" : "d-none")" id="substep-5">
+   
+  <div class="col-md-6 mx-auto p-0">
+    <div class="card">
+      <div class="login-box">
+        <div class="login-snip">
+            <div class="form-title">
+             <h3>Ressource AISearch</h3>
+           </div>
+          <input id="tab-aisearch-1" type="radio" name="tab-aisearch" class="sign-in" checked>
+          <label for="tab-aisearch-1" class="tab">Choisir existante</label>
+          <input id="tab-aisearch-2" type="radio" name="tab-aisearch" class="sign-up">
+          <label for="tab-aisearch-2" class="tab">Créer nouvelle</label>
+
+          <div class="login-space">
+
+            <!-- Formulaire sélection AI Search existante -->
+            <div class="login">
+              <form asp-action="SelectAISearchResource" asp-controller="Resource" method="post">
+                <div class="group">
+                  <label for="existingAISearchResource" class="label">Ressource AI Search existante</label>
+                  <select id="existingAISearchResource" name="selectedAISearchResource" class="input">
+                    <option value="">Chargement...</option>
+                  </select>
+                </div>
+                <div class="group">
+                  <input type="submit" class="button-34"  value="Utiliser cette ressource">
+                </div>
+              </form>
+            
+            </div>
+
+            <!-- Formulaire création AI Search -->
+            <div class="sign-up-form">
+              <form asp-action="CreateResources" asp-controller="Resource" method="post">
+                <div class="group">
+                  <label class="label">Nom de la ressource</label>
+                  <input asp-for="ServiceName" class="input" required placeholder="Nom de la ressource" />
+                </div>
+                <div class="group">
+                  <label class="label">Type de service</label>
+                  <input asp-for="ServiceType" class="input" value="AISearch" readonly />
+                </div>
+                <div class="group">
+                  <label class="label">SKU</label>
+                  <input asp-for="Sku" class="input" placeholder="Basic" required />
+                </div>
+                <div class="group">
+                  <label class="label">Région</label>
+                  <input asp-for="Location" class="input" placeholder="centralus" required />
+                </div>
+                <div class="group">
+                  <input type="submit" class="button-34"  value="Créer">
+                </div>
+              </form>
+              
+            </div>
+
+          </div>
         </div>
-        <div class="substep mt-4 @(TempData["AISearchCreated"]?.ToString() == "True" ? "" : "d-none")" id="substep-4">
-              <h2>Création d'une Index pour la ressource Azure AI Search</h2>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  function toggleAISearchOption() {
+    const tab1 = document.getElementById('tab-aisearch-1');
+    const tab2 = document.getElementById('tab-aisearch-2');
+
+    tab1.checked ? showExistingAISearch() : showNewAISearch();
+
+    tab1.addEventListener("change", showExistingAISearch);
+    tab2.addEventListener("change", showNewAISearch);
+  }
+
+  function showExistingAISearch() {
+    document.querySelector('.login').style.transform = 'rotate(0)';
+    document.querySelector('.sign-up-form').style.transform = 'rotateY(180deg)';
+  }
+
+  function showNewAISearch() {
+    document.querySelector('.sign-up-form').style.transform = 'rotate(0)';
+    document.querySelector('.login').style.transform = 'rotateY(180deg)';
+  }
+
+  // Initialisation et chargement des ressources AI Search
+  document.addEventListener('DOMContentLoaded', () => {
+    toggleAISearchOption();
+
+    fetch('/Resource/GetAllAISearchResources')
+      .then(response => {
+        if (!response.ok) throw new Error('Erreur HTTP ' + response.status);
+        return response.json();
+      })
+      .then(resources => {
+        const select = document.getElementById('existingAISearchResource');
+        select.innerHTML = '';
+
+        if (resources.length === 0) {
+          const option = document.createElement('option');
+          option.textContent = 'Aucune ressource trouvée.';
+          option.disabled = true;
+          select.appendChild(option);
+          return;
+        }
+
+        const defaultOption = document.createElement('option');
+        defaultOption.textContent = 'Choisir une ressource...';
+        defaultOption.value = '';
+        select.appendChild(defaultOption);
+
+        resources.forEach(resource => {
+          const option = document.createElement('option');
+          option.value = resource.name;
+          option.textContent = `${resource.name} (${resource.resourceGroup} - ${resource.location} - ${resource.sku})`;
+          select.appendChild(option);
+        });
+      })
+      .catch(error => {
+        const select = document.getElementById('existingAISearchResource');
+        select.innerHTML = '';
+        const option = document.createElement('option');
+        option.textContent = 'Erreur : ' + error.message;
+        option.disabled = true;
+        select.appendChild(option);
+        console.error(error);
+      });
+  });
+</script>
+
+   
+        <div class="row substep mt-4 @(Context.Session.GetString("AISearchResourceSelected") == "true" ? "" : "d-none")" id="substep-6">
+              <div class="col-md-6 mx-auto p-0">
+    <div class="card">
+    <div class="login-box">
+    <div class="login-snip">
+        <div class="form-title">
+             <h3>Index pour la ressource Azure AI Search</h3>
+           </div>
+    <div class="login-space">
+              
                     <form class="signup-form" asp-action="CreateIndex" asp-controller="Resource" method="post">
-                         <label for="serviceName" >Nom du service AI Search</label>
-                         <input type="text" name="serviceName"  value="@TempData["LastAISearchName"]" />
-                         <label for="indexName">Nom de l'index</label>
-                        <input type="text" id="indexName" name="indexName" placeholder="Entrez le nom de l'index" required />
+                            <div class="group">
+                         <label for="serviceName" class="label" >Nom du service AI Search</label>
+                         <input type="text" name="serviceName" class="input"  value="@TempData["LastAISearchName"]" />
+                        </div>
+                        <div class="group">
+                         <label for="indexName" class="label" >Nom de l'index</label>
+                        <input type="text" id="indexName" class="input" name="indexName" placeholder="Entrez le nom de l'index" required />
+                       </div>
+                       <div class="group">
                        <button class="button-34" role="button" type="submit">
-                            <span>Créer l'index</span>   
+                            <span>Créer </span>   </div>
                     </form>
                     @if (TempData["ErrorMessage"] != null)
                     {
                         <div class="alert alert-danger mt-3">@TempData["ErrorMessage"]</div>
                     }
                 </div>
-       
+       </div>
+    </div>
+    </div>
+    </div>
+    </div>
 
-        <div class="substep mt-4 @(TempData["IndexCreated"]?.ToString() == "True" ? "" : "d-none")" id="substep-5">
-              <h2>Créer un Blob Storage</h2>
-              <form class="signup-form" method="post" asp-action="CreateBlobStorage" asp-controller="Resource"   >
-                <label for="storageAccountName">Nom du compte de stockage</label>
-                <input name="storageAccountName" required />
-                <label for="location">Région </label>
-               <input name="location"  required  placeholder="WestEurope"/>
+
+<div class=" row substep mt-4 @(Context.Session.GetString("IndexCreated") == "true" ? "" : "d-none")" id="substep-7">
+  <div class="col-md-6 mx-auto p-0">
+    <div class="card">
+      <div class="login-box">
+        <div class="login-snip">
+            <div class="form-title">
+             <h3>BlobStorage </h3>
+           </div>
+          <input id="tab-blob-1" type="radio" name="tab-blob" class="sign-in" checked>
+          <label for="tab-blob-1" class="tab">Choisir existant</label>
+          <input id="tab-blob-2" type="radio" name="tab-blob" class="sign-up">
+          <label for="tab-blob-2" class="tab">Créer nouveau</label>
+          <div class="login-space">
+
+            <!-- Utiliser Blob existant -->
+            <div class="login">
+              <form asp-action="SelectBlobStorageResource" asp-controller="Resource" method="post">
+                <div class="group">
+                  <label for="existingBlobStorage" class="label">Sélectionner un Blob Storage existant</label>
+                  <select id="existingBlobStorage" name="selectedBlobStorage" class="input" required>
+                    <option value="">Chargement...</option>
+                  </select>
+                </div>
+                <div class="group">
+                  <input type="submit" class="button-34" value="Utiliser cette ressource">
+                </div>
+              </form>
+            </div>
+
+            <!-- Créer Blob -->
+            <div class="sign-up-form">
+              <form asp-action="CreateResources" asp-controller="Resource" method="post">
+                <div class="group">
+                  <label class="label">Nom du compte de stockage</label>
+                  <input asp-for="ServiceName" class="input" required placeholder="Nom du compte" />
+                </div>
+                <div class="group">
+                  <label class="label">Type de service</label>
+                  <input value="BlobStorage" class="input" disabled />
+                  <input type="hidden" asp-for="ServiceType" value="BlobStorage" />
+                </div>
+                <div class="group">
+                  <label class="label">SKU</label>
+                  <input asp-for="Sku" placeholder="Standard_LRS" class="input" required />
+                </div>
+                <div class="group">
+                  <label class="label">Région</label>
+                  <input asp-for="Location" placeholder="WestEurope" class="input" required />
+                </div>
+                <div class="group">
+                  <input type="submit" class="button-34"  value="Créer">
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Gérer les tab switch (via radio buttons)
+    document.getElementById('tab-blob-1').addEventListener('change', () => {
+      document.querySelector('.login').style.transform = 'rotate(0)';
+      document.querySelector('.sign-up-form').style.transform = 'rotateY(180deg)';
+    });
+
+    document.getElementById('tab-blob-2').addEventListener('change', () => {
+      document.querySelector('.sign-up-form').style.transform = 'rotate(0)';
+      document.querySelector('.login').style.transform = 'rotateY(180deg)';
+    });
+
+    // Charger les ressources Blob existantes
+    fetch('/Resource/GetAllBlobStorages')
+      .then(res => {
+        if (!res.ok) throw new Error("Erreur lors du chargement.");
+        return res.json();
+      })
+      .then(data => {
+        const select = document.getElementById("existingBlobStorage");
+        select.innerHTML = '<option value="">Choisir un compte...</option>';
+        data.forEach(account => {
+          const option = document.createElement("option");
+          option.value = account.name;
+          option.textContent = `${account.name} (${account.resourceGroup})`;
+          select.appendChild(option);
+        });
+      })
+      .catch(error => {
+        const select = document.getElementById("existingBlobStorage");
+        select.innerHTML = '<option value="">Erreur : ' + error.message + '</option>';
+        console.error(error);
+      });
+  });
+</script>
+
+
+
+
+
+
+            <div class="substep mt-4 @(Context.Session.GetString("BlobStorageSelected") == "true" ?  "" : "d-none")" id="substep-8">
+
+  <div class="col-md-6 mx-auto p-0">
+    <div class="card">
+      <div class="login-box">
+        <div class="login-snip">
+            <div class="form-title">
+             <h3>App Service Plan</h3>
+           </div>
+          <input id="tab-app-1" type="radio" name="tab-app" class="sign-in" checked>
+          <label for="tab-app-1" class="tab">Choisir existant</label>
+          <input id="tab-app-2" type="radio" name="tab-app" class="sign-up">
+          <label for="tab-app-2" class="tab">Créer nouveau</label>
+          <div class="login-space">
+
+            <!-- Sélection plan existant -->
+            <div class="login">
+              <form asp-action="SelectAppServicePlan" asp-controller="Resource" method="post">
+                <div class="group">
+                  <label for="existingAppServicePlan" class="label">Sélectionner un App Service Plan</label>
+                  <select id="existingAppServicePlan" name="selectedAppServicePlan" class="input" required>
+                    <option value="">Chargement...</option>
+                  </select>
+                </div>
+                <div class="group">
+                  <input type="submit" class="button-34" value="Utiliser ce plan">
+                </div>
+              </form>
+              
+            </div>
+
+            <!-- Création plan -->
+            <div class="sign-up-form">
+              <form asp-action="CreateResources" asp-controller="Resource" method="post">
+                <div class="group">
+                  <label for="serviceName" class="label">Nom du App Service Plan</label>
+                  <input type="text" id="serviceName" name="ServiceName" class="input" required />
+                </div>
+                <div class="group">
+                  <label class="label">Type de service</label>
+                  <input type="text" class="input" value="AppServicePlan" disabled />
+                  <input type="hidden" name="ServiceType" value="AppServicePlan" />
+                </div>
+                <div class="group">
+                  <label for="sku" class="label">SKU</label>
+                  <input type="text" id="sku" name="SKU" class="input" placeholder="S1" required />
+                </div>
+                <div class="group">
+                  <label for="location" class="label">Région</label>
+                  <input type="text" id="location" name="Location" class="input" value="westeurope" required />
+                </div>
+                <div class="group">
+                  <input type="submit"  class="button-34" value="Créer">
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Gestion des tabs radio
+    document.getElementById('tab-app-1').addEventListener('change', () => {
+      document.querySelector('.login').style.transform = 'rotate(0)';
+      document.querySelector('.sign-up-form').style.transform = 'rotateY(180deg)';
+    });
+    document.getElementById('tab-app-2').addEventListener('change', () => {
+      document.querySelector('.sign-up-form').style.transform = 'rotate(0)';
+      document.querySelector('.login').style.transform = 'rotateY(180deg)';
+    });
+
+    // Chargement App Service Plans existants
+    fetch('/Resource/GetAllAppServicePlans')
+      .then(res => res.json())
+      .then(data => {
+        const select = document.getElementById('existingAppServicePlan');
+        select.innerHTML = '';
+        if (!data || data.length === 0) {
+          const opt = document.createElement('option');
+          opt.textContent = 'Aucun plan disponible';
+          opt.disabled = true;
+          select.appendChild(opt);
+          return;
+        }
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = 'Choisir un App Service Plan...';
+        select.appendChild(defaultOption);
+
+        data.forEach(plan => {
+          const option = document.createElement('option');
+          option.value = plan.name;
+          option.textContent = `${plan.name} (${plan.location}) - SKU: ${plan.sku ?? 'Non défini'}`;
+          select.appendChild(option);
+        });
+      })
+      .catch(err => {
+        console.error('Erreur chargement App Service Plans:', err);
+        const select = document.getElementById('existingAppServicePlan');
+        select.innerHTML = '<option disabled>Erreur de chargement</option>';
+      });
+  });
+</script>
+
+
+<script>
+    function toggleAppServicePlanOption() {
+        const existingContainer = document.getElementById('existing-appserviceplan-container');
+        const newContainer = document.getElementById('new-appserviceplan-container');
+        const useExisting = document.getElementById('choose-existing-appserviceplan').checked;
+        existingContainer.classList.toggle('d-none', !useExisting);
+        newContainer.classList.toggle('d-none', useExisting);
+    }
+
+    // Initialisation : masquer/afficher au chargement selon la radio sélectionnée
+    document.addEventListener('DOMContentLoaded', () => {
+        toggleAppServicePlanOption();
+
+        // Remplir la liste des App Service Plans existants
+        fetch('/Resource/GetAllAppServicePlans')
+            .then(res => res.json())
+            .then(data => {
+                const select = document.getElementById('existingAppServicePlan');
+                select.innerHTML = ''; // vider avant d'ajouter
+                if (data.length === 0) {
+                    const option = document.createElement('option');
+                    option.textContent = 'Aucun plan disponible';
+                    option.disabled = true;
+                    select.appendChild(option);
+                    return;
+                }
+                const defaultOption = document.createElement('option');
+                defaultOption.value = '';
+                defaultOption.textContent = 'Choisir un App Service Plan...';
+                select.appendChild(defaultOption);
+
+                data.forEach(plan => {
+                    const option = document.createElement('option');
+                    option.value = plan.name;
+                    option.textContent = `${plan.name} (${plan.location}) - SKU: ${plan.sku ?? 'Non défini'}`;
+                    select.appendChild(option);
+                });
+            })
+            .catch(err => {
+                console.error('Erreur chargement App Service Plans:', err);
+                const select = document.getElementById('existingAppServicePlan');
+                select.innerHTML = '<option disabled>Erreur de chargement</option>';
+            });
+    });
+</script>
+       <div class="substep mt-4 @(Context.Session.GetString("AppServicePlanSelected") == "true" ?  "" : "d-none")" id="substep-9">
+        <div class="col-md-6 mx-auto p-0">
+         <div class="card">
+          <div class="login-box">
+           <div class="login-snip">
+             <div class="form-title">
+             <h3>Configurer SharePoint</h3>
+             </div>
+                <div class="login-space">
+                 <form class="signup-form" method="post" asp-action="ConfigureSharePoint" asp-controller="Resource">  
+                    <div class="group">
+                    <label class="label"for="siteId">ID du site SharePoint :</label>
+                    <input type="text" class="input"  id="siteId" name="siteId" required />
+                    </div>
+                    <div class="group">
+                    <label class="label" for="listId">ID de la liste SharePoint :</label>
+                    <input type="text" class="input" id="listId" name="listId" required />
+                    </div>
+                    <div class="group">
+                    <button class="button-34" role="button" type="submit">
+                    <span>Valider</span>  
+                    </div>
+                 </form>
+         @if (TempData["ErrorMessage"] != null)
+                    {
+                      <div class="alert alert-danger mt-3">@TempData["ErrorMessage"]</div>
+                    }
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <div class="substep mt-4 @(Context.Session.GetString("SharePointConfigured") == "true" ?  "" : "d-none")" id="substep-10">
+  <div class="col-md-6 mx-auto p-0">
+    <div class="card">
+      <div class="login-box">
+        <div class="login-snip">
+          <div class="form-title">
+            <h3>Azure Logic App</h3>
+          </div>
+          <div class="login-space">
+            <form class="signup-form" method="post" asp-action="CreateLogicApp" asp-controller="Resource">  
+              <div class="group">
+                <label class="label" for="logicAppName">Nom de la Logic App</label>
+                <input type="text" class="input" id="logicAppName" name="logicAppName" required />
+              </div>
+              <div class="group">
+                <label class="label" for="location">Localisation</label>
+                <input type="text" class="input" id="location" name="location" required />
+              </div>
+              <div class="group">
                 <button class="button-34" role="button" type="submit">
-                <span>Créer</span>   
-                </form>
-                    @if (TempData["ErrorMessage"] != null)
-                    {
-                        <div class="alert alert-danger mt-3">@TempData["ErrorMessage"]</div>
-                    }
-                </div>
+                  <span>Créer</span>  
+                </button>
+              </div>
+            </form>
 
-            <div class="substep mt-4 @(TempData["Blobstoragecreated"]?.ToString() == "True" ? "" : "d-none")" id="substep-6">
-              <h2>Créer un App service Pan</h2>
-              <form class="signup-form" method="post" asp-action="CreateAppServicePlan" asp-controller="Resource"   >
-              <label for="appServicePlanName">Nom du App Service Plan</label>
-              <input type="text"  name="appServicePlanName" required />
-              <label for="location">Emplacement (Location)</label>
-              <input type="text" name="location" value="westeurope" required />
-              <button class="button-34" role="button" type="submit">
-                            <span>Créer</span>   
-                </form>
-                    @if (TempData["ErrorMessage"] != null)
-                    {
-                        <div class="alert alert-danger mt-3">@TempData["ErrorMessage"]</div>
-                    }
+            @if (TempData["ErrorMessage"] != null)
+            {
+              <div class="alert alert-danger mt-3">@TempData["ErrorMessage"]</div>
+            }
 
-                </div>
+            @if ((string?)TempData["LogicAppCreatedSuccess"] == "true")
+            {
+              <div class="alert alert-success mt-3 text-center">
+                ✅ Toutes les ressources ont été créées avec succès.<br />
+                Veuillez passer à l'étape 3 pour déployer le bot sur SharePoint.
+              </div>
+            }
 
-        <div class="substep mt-4 @(TempData["AppServicePlanCreated"]?.ToString() == "True" ? "" : "d-none")" id="substep-7">
-              <h2>Créer une logic app standard</h2>
-              <form class="signup-form" method="post" asp-action="CreateLogicAppStandard" asp-controller="Resource"   >
-               <label for="logicAppName">Nom de la Logic App</label>
-               <input type="text"  id="logicAppName" name="logicAppName" required />
-              <label for="storageAccountName">Nom du compte de stockage</label>
-              <input type="text"  id="storageAccountName" name="storageAccountName"   value="@TempData["blobStorageName"]" />
-              <label for="appServicePlanName">Nom de l'App Service Plan</label>
-             <input type="text" id="appServicePlanName" name="appServicePlanName"  value="@TempData["AppServicePlanName"]" />
-    <br />
-             <button class="button-34" role="button" type="submit">
-                            <span>Créer</span>   
-                </form>
-                    @if (TempData["ErrorMessage"] != null)
-                    {
-                        <div class="alert alert-danger mt-3">@TempData["ErrorMessage"]</div>
-                    }
-            
+          </div>
         </div>
-                <div class="substep mt-4 @(TempData["logicAppStandardCreated"]?.ToString() == "True" ? "" : "d-none")" id="substep-8">
-              <h2>Toutes les ressources ont été créées avec succès.</h2>
-                <p>Vous pouvez maintenant procéder à l'étape suivante.</p>
-            
+      </div>
+    </div>
+  </div>
+</div>
+
+ 
+
+
+        
         </div>
-        </div>
+
         <!-- Bouton Suivant -->
-<div class="mt-4  right-align " >
+<div class="mt-4 right-align">
   <button class="animated-button" onclick="proceedToStep3()">
     <svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"
-      ></path>
+      <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
     </svg>
     <span class="text">Suivant</span>
     <span class="circle"></span>
     <svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"
-      ></path>
+      <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
     </svg>
   </button>
-        </div>
+</div>
+
+
+
 
 
 </div> 
-            </div>
 
-            <div class="mt-5 d-none" id="step2-done">
-                ✅ Toutes les sous-étapes sont terminées !
-                <div class="text-end mt-3">
-                    <button class="btn btn-success" onclick="proceedToStep3()">Étape suivante</button>
-                </div>
-            </div>
+ <!-- Fin de l'etape 2   -->
+ <!-- Début de l'etape 3   -->
+
+<!-- Étape 3 -->
+<div class="content-area flex-grow-1 d-none" id="content-step-3">
+<!-- Étape 3 : Création Web App -->
+
+  <div class="col-md-6 mx-auto p-0">
+    <div class="card">
+      <div class="login-box">
+        <div class="login-snip">
+          <div class="form-title">
+            <h3>Créer une Web App</h3>
+          </div>
+          <div class="login-space">
+
+            <form class="signup-form" asp-action="CreateWebApp" asp-controller="Resource" method="post" id="form-create-webapp"> 
+              <div class="group">
+                <label class="label" for="webAppName">Nom de la Web App :</label>
+                <input type="text" class="input" name="webAppName" required />
+              </div>
+              <div class="group">
+                <label class="label" for="location">Région :</label>
+                <input type="text" class="input" name="location" value="westeurope" required />
+              </div>
+              <div class="group">
+                <button class="button-34" role="button" type="submit">
+                  <span>Créer</span>  
+                </button>
+              </div>
+            </form>
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+              <div class="alert alert-danger mt-3">@TempData["ErrorMessage"]</div>
+            }
+          </div>
         </div>
-
-
+      </div>
     </div>
+  </div>
+
+
+</div>
+<!-- Étape 4 : Déploiement du bot -->
+<div class="content-area flex-grow-1 @((TempData["WebAppCreated"] as string ?? "") == "true" ? "" : "d-none")" id="content-step-4">
+  <div class="col-md-6 mx-auto p-0">
+    <div class="card">
+      <div class="login-box">
+        <div class="login-snip">
+          <div class="form-title">
+            <h3>Déployer le Bot</h3>
+          </div>
+          <div class="login-space">
+            <div id="deploy-message" class="mt-3 d-none alert fade alert-simple alert-success alert-dismissible text-left font__family-montserrat font__size-16 font__weight-light brk-library-rendered">
+  <button type="button" class="close font__size-18" data-dismiss="alert">
+    <span aria-hidden="true"><i class="fa fa-times greencross"></i></span>
+    <span class="sr-only">Fermer</span> 
+  </button>
+  <i class="start-icon far fa-check-circle faa-tada animated"></i>
+  <strong class="font__weight-semibold">Déploiement terminé !</strong> Veuillez accéder à votre site SharePoint pour tester votre bot.
+</div>
+
+
+            <button class="button-34" id="btn-deploy-bot" type="button">
+              🚀 Déployer le bot sous SharePoint
+            </button>
+
+            <div id="deploy-spinner" class="d-none mt-3">
+              <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Chargement...</span>
+              </div>
+              <p class="mt-2">Déploiement du bot en cours...</p>
+            </div>
+<div id="deploy-message" class="mt-3 d-none alert fade alert-simple alert-info alert-dismissible text-left font__family-montserrat font__size-16 font__weight-light brk-library-rendered">
+  <button type="button" class="close font__size-18" data-dismiss="alert">
+    <span aria-hidden="true"><i class="fa fa-times blue-cross"></i></span>
+    <span class="sr-only">Fermer</span>
+  </button>
+  <i class="start-icon fa fa-info-circle faa-shake animated"></i>
+  <strong class="font__weight-semibold">Déploiement terminé !</strong> Veuillez accéder à votre site SharePoint pour tester votre bot.
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Spinner Bootstrap requis -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Script Déploiement -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const deployBtn = document.getElementById('btn-deploy-bot');
+    const spinner = document.getElementById('deploy-spinner');
+    const deployMsg = document.getElementById('deploy-message');
+
+    if (deployBtn) {
+      deployBtn.addEventListener("click", function () {
+        deployBtn.disabled = true;
+        spinner.classList.remove("d-none");
+
+        setTimeout(() => {
+          spinner.classList.add("d-none");
+          deployMsg.classList.remove("d-none");
+        }, 5000); // 3 secondes d'attente
+      });
+    }
+  });
+</script>
+
+
+
 </div>
 
 <!-- JavaScript -->
 <script>
+  function startWebAppDeployment() {
+  // Masquer le formulaire
+  const formSection = document.querySelector('.signup-form').closest('.card');
+  if (formSection) formSection.classList.add('d-none');
+
+  // Afficher animation Lottie
+  document.getElementById('deployment-animation').classList.remove('d-none');
+
+  // Après 3 secondes, afficher le message de succès
+  setTimeout(() => {
+    document.getElementById('deployment-animation').classList.add('d-none');
+    document.getElementById('deployment-success').classList.remove('d-none');
+  }, 3000);
+}
+
     function proceedToStep2() {
         const selectedBot = document.querySelector('input[name="bot"]:checked');
         if (!selectedBot) {
@@ -818,6 +2339,7 @@ opacity: 1;
         document.getElementById('timeline-step-1').querySelector('.timeline-icon i').className = 'fa-solid fa-check';
         document.getElementById('timeline-step-2').classList.add('active');
         document.getElementById('content-step-1').classList.add('d-none');
+        document.getElementById('content-step-3').classList.add('d-none');
         document.getElementById('content-step-2').classList.remove('d-none');
     }
 
@@ -828,82 +2350,82 @@ opacity: 1;
         if (nextDiv) {
             nextDiv.classList.remove("d-none");
         } else {
+            document.getElementById('timeline-step-1').classList.add('validated');
+            document.getElementById('timeline-step-1').querySelector('.timeline-icon i').className = 'fa-solid fa-check';
             document.getElementById("step2-done").classList.remove("d-none");
                // Activer la timeline étape 3
             document.getElementById('timeline-step-2').classList.add('validated');
-            document.getElementById('timeline-step-3').classList.add('active');
+      
             document.getElementById('content-step-2').classList.add('d-none');
             document.getElementById('content-step-3').classList.remove('d-none');
         }
     }
 
     function proceedToStep3() {
-        // Tu peux ajouter ici le code pour activer l’étape 3 et afficher son contenu
-        alert("Étape 3 à implémenter !");
+    const logicAppCreated = '@Context.Session.GetString("LogicAppCreated")';
+
+    if (logicAppCreated !== "true") {
+        alert("Veuillez d'abord compléter l'étape 2.");
+        return;
     }
+
+    // Valider la timeline étape 2
+    document.getElementById('timeline-step-2').classList.add('validated');
+    document.getElementById('timeline-step-2').querySelector('.timeline-icon i').className = 'fa-solid fa-check';
+
+    // Activer l'étape 3
+    document.getElementById('timeline-step-3').classList.add('active');
+
+    // Basculer l'affichage
+    document.getElementById('content-step-2').classList.add('d-none');
+    document.getElementById('content-step-3').classList.remove('d-none');
+}
+
 </script>
 
+@{
+    var resourceGroupSelected = Context.Session.GetString("ResourceGroupSelected");
+}
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        const keyVaultCreated = '@TempData["KeyVaultCreated"]';
-        if (keyVaultCreated === "true") {
+        const resourceGroupSelected = '@resourceGroupSelected';
+        if (resourceGroupSelected === "true") {
+            document.getElementById('timeline-step-1').classList.add('validated');
+            document.getElementById('timeline-step-1').querySelector('.timeline-icon i').className = 'fa-solid fa-check';
             // Afficher Step 2 si ce n'est pas déjà fait
             document.getElementById("content-step-1").classList.add("d-none");
             // Afficher le contenu de l'étape 2
             document.getElementById("content-step-2").classList.remove("d-none");
-            // Cacher le sous-étape 0
-            document.getElementById("substep-0").classList.add("d-none");
-
-            // Afficher le sous-étape 1
-            document.getElementById("substep-1").classList.remove("d-none");
-            // Marquer visuellement la step 2 comme active
-            document.getElementById("timeline-step-1").classList.remove("active", "validated");
-            // Marquer visuellement la step 2 comme active
-            document.getElementById("timeline-step-2").classList.add("active", "validated");
-
-        }
-    });
-</script>
-<script>
-    // sous-étape
-    document.addEventListener("DOMContentLoaded", function () {
-        const openAICreated = '@TempData["OpenAICreated"]';
-        if (openAICreated === "true") {
-            // Afficher Step 2 si ce n'est pas déjà fait
-            document.getElementById("content-step-1").classList.add("d-none");
-            // Afficher le contenu de l'étape 2
-            document.getElementById("content-step-2").classList.remove("d-none");
+            // Cacher le sous-étape 01
+            document.getElementById("substep-1").classList.add("d-none");
 
             // Afficher le sous-étape 2
             document.getElementById("substep-2").classList.remove("d-none");
-            // Cacher le sous-étape 0
-            document.getElementById("substep-0").classList.add("d-none");
-            // Cacher le sous-étape 1
-            document.getElementById("substep-1").classList.add("d-none");
-            // Marquer visuellement la step 2 comme n'est pas active
+            // Mettre à jour la timeline
             document.getElementById("timeline-step-1").classList.remove("active", "validated");
-            // Marquer visuellement la step 2 comme active
             document.getElementById("timeline-step-2").classList.add("active", "validated");
         }
     });
 </script>
 
-
+@{
+    var keyVaultSelected = Context.Session.GetString("KeyVaultSelected");
+}
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        const modelDeployed = '@TempData["ModelDeployed"]';
-        if (modelDeployed === "true") {
+        const keyVaultSelected = '@keyVaultSelected';
+        if (keyVaultSelected === "true") {
             // Afficher Step 2 si ce n'est pas déjà fait
+            document.getElementById('timeline-step-1').classList.add('validated');
+            document.getElementById('timeline-step-1').querySelector('.timeline-icon i').className = 'fa-solid fa-check';
             document.getElementById("content-step-1").classList.add("d-none");
             // Afficher le contenu de l'étape 2
             document.getElementById("content-step-2").classList.remove("d-none");
             // Cacher le sous-étape 0
-            document.getElementById("substep-0").classList.add("d-none");
-            // Cacher le sous-étape 2
-            document.getElementById("substep-2").classList.add("d-none");
-            // Cacher le sous-étape 1
             document.getElementById("substep-1").classList.add("d-none");
-            // Afficher le sous-étape 3
+            // Cacher le sous-étape 0
+            document.getElementById("substep-2").classList.add("d-none");
+            // Afficher le sous-étape 1
             document.getElementById("substep-3").classList.remove("d-none");
             // Marquer visuellement la step 2 comme active
             document.getElementById("timeline-step-1").classList.remove("active", "validated");
@@ -913,52 +2435,59 @@ opacity: 1;
         }
     });
 </script>
+
+@{
+    var openAiResourceSelected = Context.Session.GetString("OpenAiResourceSelected");
+}
 <script>
+    // sous-étape
     document.addEventListener("DOMContentLoaded", function () {
-        const aiSearchCreated = '@TempData["AISearchCreated"]';
-        if (aiSearchCreated === "true") {
+        const openAiResourceSelected = '@openAiResourceSelected';
+        if (openAiResourceSelected === "true") {
             // Afficher Step 2 si ce n'est pas déjà fait
+            document.getElementById('timeline-step-1').classList.add('validated');
+            document.getElementById('timeline-step-1').querySelector('.timeline-icon i').className = 'fa-solid fa-check';
             document.getElementById("content-step-1").classList.add("d-none");
             // Afficher le contenu de l'étape 2
             document.getElementById("content-step-2").classList.remove("d-none");
+            // Cacher le sous-étape 01
+            document.getElementById("substep-1").classList.add("d-none");
             // Cacher le sous-étape 0
-            document.getElementById("substep-0").classList.add("d-none");            
-            // Cacher le sous-étape 3
-            document.getElementById("substep-3").classList.add("d-none");
-            // Cacher le sous-étape 2
             document.getElementById("substep-2").classList.add("d-none");
             // Cacher le sous-étape 1
-            document.getElementById("substep-1").classList.add("d-none");
-            // Afficher le sous-étape 4
-            document.getElementById("substep-4").classList.remove("d-none");
-            // Marquer visuellement la step 2 comme active
+            document.getElementById("substep-3").classList.add("d-none");
+            // Afficher le sous-étape 2
+            document.getElementById("substep-4").classList.remove("d-none");            
+            // Marquer visuellement la step 2 comme n'est pas active
             document.getElementById("timeline-step-1").classList.remove("active", "validated");
             // Marquer visuellement la step 2 comme active
             document.getElementById("timeline-step-2").classList.add("active", "validated");
-
         }
     });
 </script>
+@{
+    var modelDeployed = Context.Session.GetString("ModelDeployed");
+}
+
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        const indexCreated = '@TempData["IndexCreated"]';
-        if (indexCreated === "true") {
+        const modelDeployed ='@modelDeployed';
+        if (modelDeployed === "true") {
+          document.getElementById('timeline-step-1').classList.add('validated');
+            document.getElementById('timeline-step-1').querySelector('.timeline-icon i').className = 'fa-solid fa-check';
             // Afficher Step 2 si ce n'est pas déjà fait
             document.getElementById("content-step-1").classList.add("d-none");
             // Afficher le contenu de l'étape 2
             document.getElementById("content-step-2").classList.remove("d-none");
-
             // Cacher le sous-étape 0
-            document.getElementById("substep-0").classList.add("d-none");
-          // Cacher le sous-étape 4
-            document.getElementById("substep-4").classList.add("d-none");
-            // Cacher le sous-étape 3
-            document.getElementById("substep-3").classList.add("d-none");
+            document.getElementById("substep-1").classList.add("d-none");
             // Cacher le sous-étape 2
             document.getElementById("substep-2").classList.add("d-none");
+            // Cacher le sous-étape 01
+            document.getElementById("substep-3").classList.add("d-none");
             // Cacher le sous-étape 1
-            document.getElementById("substep-1").classList.add("d-none");
-            // Afficher le sous-étape 5
+            document.getElementById("substep-4").classList.add("d-none");
+            // Afficher le sous-étape 3
             document.getElementById("substep-5").classList.remove("d-none");
             // Marquer visuellement la step 2 comme active
             document.getElementById("timeline-step-1").classList.remove("active", "validated");
@@ -968,97 +2497,106 @@ opacity: 1;
         }
     });
 </script>
+@{
+    var aiSearchResourceSelected = Context.Session.GetString("AISearchResourceSelected");
+}
+
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        const blobstoragecreated = '@TempData["Blobstoragecreated"]';
-        if (blobstoragecreated === "true") {
+        const aiSearchResourceSelected ='@aiSearchResourceSelected';
+        if (aiSearchResourceSelected === "true") {
+          document.getElementById('timeline-step-1').classList.add('validated');
+            document.getElementById('timeline-step-1').querySelector('.timeline-icon i').className = 'fa-solid fa-check';
             // Afficher Step 2 si ce n'est pas déjà fait
             document.getElementById("content-step-1").classList.add("d-none");
             // Afficher le contenu de l'étape 2
             document.getElementById("content-step-2").classList.remove("d-none");
             // Cacher le sous-étape 0
-            document.getElementById("substep-0").classList.add("d-none");            
-            // Cacher le sous-étape 5
-            document.getElementById("substep-5").classList.add("d-none");
-            // Cacher le sous-étape 4
-            document.getElementById("substep-4").classList.add("d-none");
+            document.getElementById("substep-1").classList.add("d-none");  
+            // Cacher le sous-étape 01
+            document.getElementById("substep-2").classList.add("d-none");          
             // Cacher le sous-étape 3
             document.getElementById("substep-3").classList.add("d-none");
             // Cacher le sous-étape 2
-            document.getElementById("substep-2").classList.add("d-none");
+            document.getElementById("substep-4").classList.add("d-none");
             // Cacher le sous-étape 1
+            document.getElementById("substep-5").classList.add("d-none");
+            // Afficher le sous-étape 4
+            document.getElementById("substep-6").classList.remove("d-none");
+            // Marquer visuellement la step 2 comme active
+            document.getElementById("timeline-step-1").classList.remove("active", "validated");
+            // Marquer visuellement la step 2 comme active
+            document.getElementById("timeline-step-2").classList.add("active", "validated");
+
+        }
+    });
+</script>
+@{
+    var indexCreated = Context.Session.GetString("IndexCreated");
+}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const indexCreated = '@indexCreated';
+        if (indexCreated === "true") {
+            document.getElementById('timeline-step-1').classList.add('validated');
+            document.getElementById('timeline-step-1').querySelector('.timeline-icon i').className = 'fa-solid fa-check';
+            // Afficher Step 2 si ce n'est pas déjà fait
+            document.getElementById("content-step-1").classList.add("d-none");
+            // Afficher le contenu de l'étape 2
+            document.getElementById("content-step-2").classList.remove("d-none");
+            // Cacher le sous-étape 01
             document.getElementById("substep-1").classList.add("d-none");
+
+            // Cacher le sous-étape 0
+            document.getElementById("substep-2").classList.add("d-none");
+          // Cacher le sous-étape 4
+            document.getElementById("substep-3").classList.add("d-none");
+            // Cacher le sous-étape 3
+            document.getElementById("substep-4").classList.add("d-none");
+            // Cacher le sous-étape 2
+            document.getElementById("substep-5").classList.add("d-none");
+            // Cacher le sous-étape 1
+            document.getElementById("substep-6").classList.add("d-none");
+            // Afficher le sous-étape 5
+            document.getElementById("substep-7").classList.remove("d-none");
+            // Marquer visuellement la step 2 comme active
+            document.getElementById("timeline-step-1").classList.remove("active", "validated");
+            // Marquer visuellement la step 2 comme active
+            document.getElementById("timeline-step-2").classList.add("active", "validated");
+
+        }
+    });
+</script>
+
+@{
+    var blobStorageSelected = Context.Session.GetString("BlobStorageSelected");
+}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const blobStorageSelected  =  '@blobStorageSelected';
+        if (blobStorageSelected === "true") {
+            document.getElementById('timeline-step-1').classList.add('validated');
+            document.getElementById('timeline-step-1').querySelector('.timeline-icon i').className = 'fa-solid fa-check';
+            // Afficher Step 2 si ce n'est pas déjà fait
+            document.getElementById("content-step-1").classList.add("d-none");
+            // Afficher le contenu de l'étape 2
+            document.getElementById("content-step-2").classList.remove("d-none");
+            // Cacher le sous-étape 0
+            document.getElementById("substep-1").classList.add("d-none");
+            // Cacher le sous-étape 01
+            document.getElementById("substep-2").classList.add("d-none");            
+            // Cacher le sous-étape 5
+            document.getElementById("substep-3").classList.add("d-none");
+            // Cacher le sous-étape 4
+            document.getElementById("substep-4").classList.add("d-none");
+            // Cacher le sous-étape 3
+            document.getElementById("substep-5").classList.add("d-none");
+            // Cacher le sous-étape 2
+            document.getElementById("substep-6").classList.add("d-none");
+            // Cacher le sous-étape 1
+            document.getElementById("substep-7").classList.add("d-none");
 
             // Afficher le sous-étape 6
-            document.getElementById("substep-6").classList.remove("d-none");            
-            // Marquer visuellement la step 2 comme active
-            document.getElementById("timeline-step-1").classList.remove("active", "validated");
-            // Marquer visuellement la step 2 comme active
-            document.getElementById("timeline-step-2").classList.add("active", "validated");
-
-        }
-    });
-</script>
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const appServicePlanCreated = '@TempData["AppServicePlanCreated"]';
-        if (appServicePlanCreated === "true") {
-            // Afficher Step 2 si ce n'est pas déjà fait
-            document.getElementById("content-step-1").classList.add("d-none");
-            // Afficher le contenu de l'étape 2
-            document.getElementById("content-step-2").classList.remove("d-none");
-            // Cacher le sous-étape 0
-            document.getElementById("substep-0").classList.add("d-none");    
-
-            // Cacher le sous-étape 6
-            document.getElementById("substep-6").classList.add("d-none");
-            // Cacher le sous-étape 5
-            document.getElementById("substep-5").classList.add("d-none");
-            // Cacher le sous-étape 4
-            document.getElementById("substep-4").classList.add("d-none");
-            // Cacher le sous-étape 3
-            document.getElementById("substep-3").classList.add("d-none");
-            // Cacher le sous-étape 2
-            document.getElementById("substep-2").classList.add("d-none");
-            // Cacher le sous-étape 1
-            document.getElementById("substep-1").classList.add("d-none");
-
-            // Afficher le sous-étape 7
-            document.getElementById("substep-7").classList.remove("d-none");            
-            // Marquer visuellement la step 2 comme active
-            document.getElementById("timeline-step-1").classList.remove("active", "validated");
-            // Marquer visuellement la step 2 comme active
-            document.getElementById("timeline-step-2").classList.add("active", "validated");
-
-        }
-    });
-</script>
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const logicAppStandardCreated = '@TempData["LogicAppStandardCreated"]';
-        if (logicAppStandardCreated === "true") {
-            // Afficher Step 2 si ce n'est pas déjà fait
-            document.getElementById("content-step-1").classList.add("d-none");
-            // Afficher le contenu de l'étape 2
-            document.getElementById("content-step-2").classList.remove("d-none");
-            // Cacher le sous-étape 0
-            document.getElementById("substep-0").classList.add("d-none");    
-
-            // Cacher le sous-étape 6
-            document.getElementById("substep-6").classList.add("d-none");
-            // Cacher le sous-étape 5
-            document.getElementById("substep-5").classList.add("d-none");
-            // Cacher le sous-étape 4
-            document.getElementById("substep-4").classList.add("d-none");
-            // Cacher le sous-étape 3
-            document.getElementById("substep-3").classList.add("d-none");
-            // Cacher le sous-étape 2
-            document.getElementById("substep-2").classList.add("d-none");
-            // Cacher le sous-étape 1
-            document.getElementById("substep-1").classList.add("d-none");
-            // Cacher le sous-étape 7
-            document.getElementById("substep-1").classList.add("d-none");
-            // Afficher le sous-étape 8
             document.getElementById("substep-8").classList.remove("d-none");            
             // Marquer visuellement la step 2 comme active
             document.getElementById("timeline-step-1").classList.remove("active", "validated");
@@ -1068,32 +2606,197 @@ opacity: 1;
         }
     });
 </script>
+
+@{
+    var appServicePlanSelected = Context.Session.GetString("AppServicePlanSelected");
+}
 <script>
-  // Lire les étapes terminées à partir des TempData Razor
-  const stepStatus = [
-    '@(TempData["KeyVaultCreated"]?.ToString() == "true" ? "done" : "")',
-    '@(TempData["OpenAICreated"]?.ToString() == "true" ? "done" : "")',
-    '@(TempData["ModelDeployed"]?.ToString() == "True" ? "done" : "")',
-    '@(TempData["AISearchCreated"]?.ToString() == "True" ? "done" : "")',
-    '@(TempData["IndexCreated"]?.ToString() == "True" ? "done" : "")',
-    '@(TempData["Blobstoragecreated"]?.ToString() == "True" ? "done" : "")',
-    '@(TempData["AppServicePlanCreated"]?.ToString() == "True" ? "done" : "")'
-  ];
+    document.addEventListener("DOMContentLoaded", function () {
+        const appServicePlanSelected =  '@appServicePlanSelected';
+        if (appServicePlanSelected === "true") {
+            document.getElementById('timeline-step-1').classList.add('validated');
+            document.getElementById('timeline-step-1').querySelector('.timeline-icon i').className = 'fa-solid fa-check';
+            // Afficher Step 2 si ce n'est pas déjà fait
+            document.getElementById("content-step-1").classList.add("d-none");
+            // Afficher le contenu de l'étape 2
+            document.getElementById("content-step-2").classList.remove("d-none");
+            // Cacher le sous-étape 1
+            document.getElementById("substep-1").classList.add("d-none");    
+            // Cacher le sous-étape 2
+            document.getElementById("substep-2").classList.add("d-none");
+            // Cacher le sous-étape 3
+            document.getElementById("substep-3").classList.add("d-none");
+            // Cacher le sous-étape 4
+            document.getElementById("substep-4").classList.add("d-none");
+            // Cacher le sous-étape 5
+            document.getElementById("substep-5").classList.add("d-none");
+            // Cacher le sous-étape 6
+            document.getElementById("substep-6").classList.add("d-none");
+            // Cacher le sous-étape 7
+            document.getElementById("substep-7").classList.add("d-none");
+            // Cacher le sous-étape 8
+            document.getElementById("substep-8").classList.add("d-none");
+          
+            // Afficher le sous-étape 10
+            document.getElementById("substep-9").classList.remove("d-none");            
+            // Marquer visuellement la step 2 comme active
+            document.getElementById("timeline-step-1").classList.remove("active", "validated");
+            // Marquer visuellement la step 2 comme active
+            document.getElementById("timeline-step-2").classList.add("active", "validated");
 
-  // Calcul de l'étape actuelle
-  const currentStep = stepStatus.indexOf(""); // première non terminée
-  const steps = document.querySelectorAll('.step');
+        }
+    });
+</script>
 
-  steps.forEach((step, index) => {
-    if (index < currentStep) {
-      step.classList.add('completed');
-    } else if (index === currentStep) {
-      step.classList.add('active');
+@{
+    var sharePointConfigured = Context.Session.GetString("SharePointConfigured");
+}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const sharePointConfigured =  '@sharePointConfigured';
+        if (sharePointConfigured === "true") {
+            document.getElementById('timeline-step-1').classList.add('validated');
+            document.getElementById('timeline-step-1').querySelector('.timeline-icon i').className = 'fa-solid fa-check';
+            // Afficher Step 2 si ce n'est pas déjà fait
+            document.getElementById("content-step-1").classList.add("d-none");
+            // Afficher le contenu de l'étape 2
+            document.getElementById("content-step-2").classList.remove("d-none");
+            // Cacher le sous-étape 1
+            document.getElementById("substep-1").classList.add("d-none");    
+            // Cacher le sous-étape 2
+            document.getElementById("substep-2").classList.add("d-none");
+            // Cacher le sous-étape 3
+            document.getElementById("substep-3").classList.add("d-none");
+            // Cacher le sous-étape 4
+            document.getElementById("substep-4").classList.add("d-none");
+            // Cacher le sous-étape 5
+            document.getElementById("substep-5").classList.add("d-none");
+            // Cacher le sous-étape 6
+            document.getElementById("substep-6").classList.add("d-none");
+            // Cacher le sous-étape 7
+            document.getElementById("substep-7").classList.add("d-none");
+            // Cacher le sous-étape 8
+            document.getElementById("substep-8").classList.add("d-none");
+            // Cacher le sous-étape 9
+            document.getElementById("substep-9").classList.add("d-none");
+            // Afficher le sous-étape 10
+            document.getElementById("substep-10").classList.remove("d-none");            
+            // Marquer visuellement la step 2 comme active
+            document.getElementById("timeline-step-1").classList.remove("active", "validated");
+            // Marquer visuellement la step 2 comme active
+            document.getElementById("timeline-step-2").classList.add("active", "validated");
+
+        }
+    });
+</script>
+@{
+    var logicAppCreated = Context.Session.GetString("LogicAppCreated");
+}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const logicAppCreated = '@logicAppCreated';
+        if (logicAppCreated === "true") {
+            document.getElementById('timeline-step-1').classList.add('validated');
+            document.getElementById('timeline-step-1').querySelector('.timeline-icon i').className = 'fa-solid fa-check';
+            // Afficher Step 2 si ce n'est pas déjà fait
+            document.getElementById("content-step-1").classList.add("d-none");
+            // Afficher le contenu de l'étape 2
+            document.getElementById("content-step-2").classList.remove("d-none");
+            // Cacher le sous-étape 0
+            document.getElementById("substep-1").classList.add("d-none");    
+            // Cacher le sous-étape 01
+            document.getElementById("substep-2").classList.add("d-none");
+            // Cacher le sous-étape 6
+            document.getElementById("substep-3").classList.add("d-none");
+            // Cacher le sous-étape 5
+            document.getElementById("substep-4").classList.add("d-none");
+            // Cacher le sous-étape 4
+            document.getElementById("substep-5").classList.add("d-none");
+            // Cacher le sous-étape 3
+            document.getElementById("substep-6").classList.add("d-none");
+            // Cacher le sous-étape 2
+            document.getElementById("substep-7").classList.add("d-none");
+            // Cacher le sous-étape 1
+            document.getElementById("substep-8").classList.add("d-none");
+            // Cacher le sous-étape 7
+            document.getElementById("substep-9").classList.add("d-none");
+            // Cacher le sous-étape 7
+            document.getElementById("substep-10").classList.add("d-none");
+            // Afficher le sous-étape 10
+            document.getElementById("substep-11").classList.remove("d-none");            
+            // Marquer visuellement la step 2 comme active
+            document.getElementById("timeline-step-1").classList.remove("active", "validated");
+            // Marquer visuellement la step 2 comme active
+            document.getElementById("timeline-step-2").classList.add("active", "validated");
+
+        }
+    });
+</script>
+
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const btnDeploy = document.getElementById('btn-deploy-bot');
+    const deployMsg = document.getElementById('deploy-message');
+
+    if (btnDeploy) {
+      btnDeploy.addEventListener('click', function () {
+        btnDeploy.disabled = true;
+        btnDeploy.innerText = "Déployé";
+        deployMsg.classList.remove('d-none');
+      });
     }
   });
 </script>
+@if ((string?)TempData["WebAppCreated"] == "true")
+{
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("content-step-3").classList.add("d-none");
+      document.getElementById("content-step-2").classList.add("d-none");
+      document.getElementById("content-step-4").classList.remove("d-none");
+    });
+  </script>
+}
 
 </div>
+<script>
+  const steps = document.querySelectorAll('.timeline-step');
+  let currentStep = 0;
+
+  function updateSteps() {
+    steps.forEach((step, index) => {
+      step.classList.remove('active', 'validated');
+      if (index < currentStep) {
+        step.classList.add('validated');
+      } else if (index === currentStep) {
+        step.classList.add('active');
+      }
+    });
+
+    // Affichage du contenu associé
+    document.querySelectorAll('.content-area').forEach((content, index) => {
+      content.classList.toggle('d-none', index !== currentStep);
+    });
+  }
+
+  document.getElementById('nextStep').addEventListener('click', () => {
+    if (currentStep < steps.length - 1) {
+      currentStep++;
+      updateSteps();
+    }
+  });
+
+  document.getElementById('prevStep').addEventListener('click', () => {
+    if (currentStep > 0) {
+      currentStep--;
+      updateSteps();
+    }
+  });
+
+  // Initialisation
+  updateSteps();
+</script>
 
 
 </body>

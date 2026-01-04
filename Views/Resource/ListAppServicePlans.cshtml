@@ -1,0 +1,97 @@
+@{
+    ViewData["Title"] = "Liste des App Service Plans Azure";
+}
+
+<h2 class="mt-4 mb-3">App Service Plans Azure</h2>
+
+<!-- ✅ Tableau des App Service Plans -->
+<table class="table table-striped" id="appServicePlansTable">
+    <thead class="thead-dark">
+        <tr>
+            <th>Nom du Plan</th>
+            <th>Groupe de ressources</th>
+            <th>Emplacement</th>
+            <th>SKU</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Les lignes seront injectées par JavaScript -->
+    </tbody>
+</table>
+
+<!-- ✅ Formulaire de sélection d'un plan -->
+<div class="mt-4">
+    <h4>Sélectionner un App Service Plan existant :</h4>
+    <form asp-action="SelectAppServicePlan" asp-controller="Resource" method="post">
+        <select id="existingAppServicePlan" name="selectedAppServicePlan" class="form-control">
+            <option value="">Chargement...</option>
+        </select>
+        <button type="submit" class="btn btn-primary mt-2">Utiliser ce plan</button>
+    </form>
+</div>
+
+<!-- ✅ Messages d’état -->
+@if (TempData["AppServicePlanSelected"] != null)
+{
+    <div class="alert alert-success mt-3">
+        App Service Plan sélectionné avec succès.
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger mt-3">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<!-- ✅ Script JS pour récupérer les App Service Plans -->
+<script>
+    document.addEventListener("DOMContentLoaded", async () => {
+        const tableBody = document.querySelector("#appServicePlansTable tbody");
+        const select = document.getElementById("existingAppServicePlan");
+
+        try {
+            const response = await fetch('/Resource/GetAllAppServicePlans');
+            if (!response.ok) throw new Error("Erreur HTTP : " + response.status);
+
+            const plans = await response.json();
+
+            tableBody.innerHTML = "";
+            select.innerHTML = "";
+
+            if (plans.length === 0) {
+                tableBody.innerHTML = "<tr><td colspan='4'>Aucun App Service Plan trouvé.</td></tr>";
+                const option = document.createElement("option");
+                option.textContent = "Aucun plan disponible";
+                option.disabled = true;
+                select.appendChild(option);
+                return;
+            }
+
+            const defaultOption = document.createElement("option");
+            defaultOption.textContent = "Choisir un App Service Plan...";
+            defaultOption.value = "";
+            select.appendChild(defaultOption);
+
+            plans.forEach(plan => {
+                const row = `<tr>
+                    <td>${plan.name}</td>
+                    <td>${plan.resourceGroup}</td>
+                    <td>${plan.location}</td>
+                    <td>${plan.sku ?? 'Non défini'}</td>
+                </tr>`;
+                tableBody.innerHTML += row;
+
+                const option = document.createElement("option");
+                option.value = plan.name;
+                option.textContent = plan.name;
+                select.appendChild(option);
+            });
+
+        } catch (error) {
+            console.error("Erreur :", error);
+            tableBody.innerHTML = "<tr><td colspan='4'>Erreur lors du chargement des données.</td></tr>";
+            select.innerHTML = "<option disabled>Erreur de chargement</option>";
+        }
+    });
+</script>

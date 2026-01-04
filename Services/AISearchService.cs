@@ -1,6 +1,8 @@
 using System.Text;
 using Azure;
+using Azure.Core;
 using Azure.Identity;
+using Azure.ResourceManager;
 using Azure.ResourceManager.Resources;
 using Azure.ResourceManager.Search;
 using Azure.ResourceManager.Search.Models;
@@ -112,11 +114,32 @@ private async Task AddSemanticConfigurationAsync(string indexName, string apiKey
         Console.WriteLine($"Erreur lors de la modification de l'index : {ex.Message}");
     }
 }
+public async Task<List<string>> GetAllAISearchServicesAsync(string subscriptionId)
+{
+    var credential = new DefaultAzureCredential();
+    var client = new ArmClient(credential);
+
+    var result = new List<string>();
+    var subscription = client.GetSubscriptionResource(new ResourceIdentifier($"/subscriptions/{subscriptionId}"));
+    var resourceGroups = subscription.GetResourceGroups();
+
+    await foreach (var rg in resourceGroups)
+    {
+        var searchServices = rg.GetSearchServices();
+
+        await foreach (var service in searchServices)
+        {
+            result.Add($"{service.Data.Name} (RG: {rg.Data.Name})");
+        }
+    }
+
+    return result;
+}
 
 // Méthode pour stocker les informations du service de recherche dans Azure Key Vault
 private async Task StoreSearchServiceKeysInKeyVault(string indexName, string apiKey, string endpoint)
 {
-    var keyVaultUrl = "https://ennasserkeyvault.vault.azure.net/";
+    var keyVaultUrl = "https://dgbkeyvaultk.vault.azure.net/";
     var credential = new DefaultAzureCredential();
     var client = new SecretClient(new Uri(keyVaultUrl), credential);
 

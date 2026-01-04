@@ -1,0 +1,35 @@
+<!-- Views/Resource/CreateResourceGroup.cshtml -->
+@{
+  
+    Layout = null;
+}
+<label for="resourceGroup">Choisir un groupe de ressources :</label>
+<select id="resourceGroup" name="resourceGroupName" class="form-control">
+    <option value="">Chargement...</option>
+</select>
+
+<script>
+    fetch('/Resource/GetResourceGroups')
+        .then(response => response.json())
+        .then(data => {
+            const select = document.getElementById('resourceGroup');
+            select.innerHTML = ""; // clear loading option
+            data.forEach(name => {
+                const option = document.createElement("option");
+                option.value = name;
+                option.textContent = name;
+                select.appendChild(option);
+            });
+        })
+        .catch(err => {
+            console.error("Erreur lors du chargement des groupes de ressources :", err);
+        });
+</script>
+
+<form asp-action="CreateResourceGroup" asp-controller="Resource"  method="post">
+    <label>Nom du groupe de ressources :</label>
+    <input type="text" name="resourceGroupName" required />
+    <label>Emplacement :</label>
+    <input type="text" name="location" required />
+    <button type="submit">Créer</button>
+</form>

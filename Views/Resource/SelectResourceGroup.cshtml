@@ -1,0 +1,23 @@
+@model List<string>
+
+<h2>Choisir un groupe de ressources</h2>
+
+<form asp-controller="Resource" asp-action="SelectResourceGroup" method="post">
+    <select name="selectedResourceGroup">
+        @foreach (var rg in Model)
+        {
+            <option value="@rg">@rg</option>
+        }
+    </select>
+    <button type="submit">Utiliser ce groupe</button>
+</form>
+
+<hr/>
+
+<h3>Ou en créer un nouveau :</h3>
+
+<form asp-controller="Resource" asp-action="CreateResourceGroup" method="post">
+    <input type="text" name="resourceGroupName" placeholder="Nom du RG" required />
+    <input type="text" name="location" placeholder="Location (ex: westeurope)" required />
+    <button type="submit">Créer</button>
+</form>

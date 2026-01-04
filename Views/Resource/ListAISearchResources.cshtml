@@ -1,0 +1,75 @@
+@{
+    ViewData["Title"] = "Ressources Azure AI Search";
+}
+
+<h2 class="mt-4 mb-3">Sélectionner une ressource Azure AI Search</h2>
+
+<!-- Section de sélection d'une ressource Azure AI Search -->
+<div id="aisearch-resources-container" class="mt-4">
+    <form asp-action="SelectAISearchResource" asp-controller="Resource" method="post">
+        <label for="existingAISearchResource">Sélectionner une ressource Azure AI Search existante :</label>
+        <select id="existingAISearchResource" name="selectedAISearchResource" class="form-control">
+            <option value="">Chargement...</option>
+        </select>
+        <button type="submit" class="button-34 mt-2">Utiliser cette ressource</button>
+    </form>
+</div>
+
+<script>
+    async function fetchAISearchResources() {
+        try {
+            const response = await fetch('/Resource/GetAllAISearchResources');
+            if (!response.ok) {
+                throw new Error('Erreur HTTP ' + response.status);
+            }
+            const resources = await response.json();
+
+            const select = document.getElementById('existingAISearchResource');
+            select.innerHTML = ''; // Nettoyer le select
+
+            if (resources.length === 0) {
+                const option = document.createElement('option');
+                option.textContent = 'Aucune ressource trouvée.';
+                option.disabled = true;
+                select.appendChild(option);
+                return;
+            }
+
+            const defaultOption = document.createElement('option');
+            defaultOption.textContent = 'Choisir une ressource...';
+            defaultOption.value = '';
+            select.appendChild(defaultOption);
+
+            resources.forEach(resource => {
+                const option = document.createElement('option');
+                option.value = resource.name; // ou autre identifiant utile
+                option.textContent = `${resource.name} (${resource.resourceGroup} - ${resource.location} - ${resource.sku})`;
+                select.appendChild(option);
+            });
+        } catch (error) {
+            const select = document.getElementById('existingAISearchResource');
+            select.innerHTML = '';
+            const option = document.createElement('option');
+            option.textContent = 'Erreur : ' + error.message;
+            option.disabled = true;
+            select.appendChild(option);
+            console.error(error);
+        }
+    }
+
+    // Charger les ressources après chargement de la page
+    document.addEventListener('DOMContentLoaded', fetchAISearchResources);
+</script>
+
+@if (TempData["AISearchResourceSelected"] != null)
+{
+    <div class="alert alert-success">
+        Ressource Azure AI Search sélectionnée avec succès.
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}

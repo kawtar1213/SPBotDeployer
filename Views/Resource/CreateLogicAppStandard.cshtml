@@ -1,31 +1,175 @@
-@{
-    ViewData["Title"] = "Créer Logic App Standard";
-}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Déploiement Web App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <style>
+    /* === Ton CSS pour alerts stylés et bouton-29 === */
+    body { background: #000e29; }
+    .button-29 {
+      align-items: center;
+      appearance: none;
+      background-image: radial-gradient(100% 100% at 100% 0, #5adaff 0, #5468ff 100%);
+      border: 0;
+      border-radius: 6px;
+      box-shadow: rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, rgba(58, 65, 111, .5) 0 -3px 0 inset;
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      font-family: "JetBrains Mono", monospace;
+      height: 48px;
+      justify-content: center;
+      padding: 0 16px;
+      font-size: 18px;
+      transition: box-shadow .15s, transform .15s;
+    }
+    .button-29:hover {
+      transform: translateY(-2px);
+      box-shadow: rgba(45, 35, 66, .4) 0 4px 8px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
+    }
+    .button-29:active {
+      transform: translateY(2px);
+      box-shadow: #3c4fe0 0 3px 7px inset;
+    }
+    /* Alertes stylées : success et info (ton style complet copié ici) */
+    .alert>.start-icon { margin-right: 5px; min-width: 20px; text-align: center; }
+    .alert-simple.alert-success {
+      border: 1px solid rgba(36, 241, 6, 0.46);
+      background-color: rgba(7, 149, 66, 0.12);
+      box-shadow: 0px 0px 2px #259c08;
+      color: #0ad406;
+      text-shadow: 2px 1px #00040a;
+      transition: 0.5s;
+      cursor: pointer;
+    }
+    .alert-success:hover {
+      background-color: rgba(7, 149, 66, 0.35);
+    }
+    .alert-simple.alert-info {
+      border: 1px solid rgba(6, 44, 241, 0.46);
+      background-color: rgba(7, 73, 149, 0.12);
+      box-shadow: 0px 0px 2px #0396ff;
+      color: #0396ff;
+      text-shadow: 2px 1px #00040a;
+      transition: 0.5s;
+      cursor: pointer;
+    }
+    .alert-info:hover {
+      background-color: rgba(7, 73, 149, 0.35);
+    }
+    .fa-times { animation: blink-1 2s infinite both; }
+    @@keyframes blink-1 {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+  </style>
+</head>
 
-<h2>Créer une Logic App Standard</h2>
+<body>
+  <div class="content-area flex-grow-1" id="content-step-3">
+    <div class="col-md-6 mx-auto p-0 mt-5">
+      <div class="card">
+        <div class="login-box">
+          <div class="login-snip">
+            <div class="form-title text-center mt-4">
+              <h3 class="text-white">Créer une Web App</h3>
+            </div>
+            <div class="login-space p-4">
 
-<form method="post">
-    <div class="form-group">
-        <label for="logicAppName">Nom de la Logic App</label>
-        <input type="text" class="form-control" id="logicAppName" name="logicAppName" required />
+              <!-- Formulaire création Web App -->
+              <form class="signup-form" asp-action="CreateWebApp" asp-controller="Resource" method="post" id="form-create-webapp"> 
+                <div class="group mb-3">
+                  <label class="label text-white" for="webAppName">Nom de la Web App :</label>
+                  <input type="text" class="form-control" name="webAppName" required />
+                </div>
+                <div class="group mb-3">
+                  <label class="label text-white" for="location">Région :</label>
+                  <input type="text" class="form-control" name="location" value="westeurope" required />
+                </div>
+                <div class="group text-center">
+                  <button class="btn btn-primary" type="submit">Créer</button>
+                </div>
+              </form>
+
+              <!-- Message succès + Déploiement -->
+              <div id="webapp-success" class="d-none mt-4 text-center">
+
+                <!-- ✅ Notification personnalisée -->
+                <div class="alert fade alert-simple alert-success alert-dismissible text-left show mx-2" role="alert">
+                  <button type="button" class="close font__size-18" data-dismiss="alert">
+                    <span aria-hidden="true"><i class="fa fa-times greencross"></i></span>
+                    <span class="sr-only">Close</span>
+                  </button>
+                  <i class="start-icon far fa-check-circle faa-tada animated"></i>
+                  <strong class="font__weight-semibold">Succès !</strong> La Web App a été générée avec succès.
+                </div>
+
+                <!-- Bouton Déployer -->
+                <button class="button-29 mt-2" id="btn-deploy-bot" type="button">
+                  🚀 Déployer le bot sous SharePoint
+                </button>
+
+                <!-- Spinner pendant déploiement -->
+                <div id="deploy-spinner" class="d-none mt-4">
+                  <div class="spinner-border text-info" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">Chargement...</span>
+                  </div>
+                  <p class="mt-3 text-white">Déploiement du bot en cours...</p>
+                </div>
+
+                <!-- ✅ Notification de fin de déploiement -->
+                <div id="deploy-message" class="d-none mt-4">
+                  <div class="alert fade alert-simple alert-info alert-dismissible text-left show mx-2" role="alert">
+                    <button type="button" class="close font__size-18" data-dismiss="alert">
+                      <span aria-hidden="true"><i class="fa fa-times blue-cross"></i></span>
+                      <span class="sr-only">Close</span>
+                    </button>
+                    <i class="start-icon fa fa-info-circle faa-shake animated"></i>
+                    <strong class="font__weight-semibold">Info :</strong> Le déploiement a réussi. Consultez SharePoint pour continuer.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Razor Script (simulé ici pour test local) -->
+              <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                  // Simule succès création (remplacer par Razor condition réelle)
+                  const webAppCreated = true;
+                  if (webAppCreated) {
+                    document.getElementById('form-create-webapp').classList.add('d-none');
+                    document.getElementById('webapp-success').classList.remove('d-none');
+                  }
+                });
+              </script>
+
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
 
+  <!-- Script de déploiement -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const deployBtn = document.getElementById('btn-deploy-bot');
+      const spinner = document.getElementById('deploy-spinner');
+      const deployMsg = document.getElementById('deploy-message');
 
-    <div class="form-group">
-        <label for="storageAccountName">Nom du compte de stockage</label>
-        <input type="text" class="form-control" id="storageAccountName" name="storageAccountName" required />
-    </div>
+      if (deployBtn) {
+        deployBtn.addEventListener("click", function () {
+          deployBtn.disabled = true;
+          spinner.classList.remove("d-none");
 
-    <div class="form-group">
-        <label for="appServicePlanName">Nom de l'App Service Plan</label>
-        <input type="text" class="form-control" id="appServicePlanName" name="appServicePlanName" required />
-    </div>
-
-    <br />
-    <button type="submit" class="btn btn-primary">Créer</button>
-</form>
-
-@if (ViewBag.Message != null)
-{
-    <div class="alert alert-info mt-3">@ViewBag.Message</div>
-}
+          setTimeout(() => {
+            spinner.classList.add("d-none");
+            deployMsg.classList.remove("d-none");
+          }, 6000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

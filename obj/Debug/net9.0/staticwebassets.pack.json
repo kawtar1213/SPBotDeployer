@@ -1,347 +1,351 @@
 {
   "Files": [
     {
-      "Id": "C:\\MonApplicationAzure\\obj\\Debug\\net9.0\\scopedcss\\projectbundle\\MonApplicationAzure.bundle.scp.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\obj\\Debug\\net9.0\\scopedcss\\projectbundle\\MonApplicationAzure.bundle.scp.css",
       "PackagePath": "staticwebassets\\MonApplicationAzure.tu1hj63f5b.bundle.scp.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\css\\DocSearch.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\css\\DocSearch.css",
       "PackagePath": "staticwebassets\\css\\DocSearch.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\css\\dash.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\css\\dash.css",
       "PackagePath": "staticwebassets\\css\\dash.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\css\\dashboard.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\css\\dashboard.css",
       "PackagePath": "staticwebassets\\css\\dashboard.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\css\\home.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\css\\home.css",
       "PackagePath": "staticwebassets\\css\\home.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\css\\layout.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\css\\layout.css",
       "PackagePath": "staticwebassets\\css\\layout.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\css\\nav.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\css\\nav.css",
       "PackagePath": "staticwebassets\\css\\nav.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\css\\select_app.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\css\\select_app.css",
       "PackagePath": "staticwebassets\\css\\select_app.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\css\\site.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\css\\site.css",
       "PackagePath": "staticwebassets\\css\\site.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\css\\step-timeline.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\css\\step-timeline.css",
       "PackagePath": "staticwebassets\\css\\step-timeline.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\css\\timeline.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\css\\timeline.css",
       "PackagePath": "staticwebassets\\css\\timeline.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\favicon.ico",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\favicon.ico",
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\images\\acc.jpg",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\images\\acc.jpg",
       "PackagePath": "staticwebassets\\images\\acc.jpg"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\images\\aisearrch.png",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\images\\aisearrch.png",
       "PackagePath": "staticwebassets\\images\\aisearrch.png"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\images\\avatar.png",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\images\\avatar.png",
       "PackagePath": "staticwebassets\\images\\avatar.png"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\images\\background.jpg.jpg",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\images\\background.jpg.jpg",
       "PackagePath": "staticwebassets\\images\\background.jpg.jpg"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\images\\docsearchlogo.jpg",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\images\\docsearchlogo.jpg",
       "PackagePath": "staticwebassets\\images\\docsearchlogo.jpg"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\images\\image.jpg",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\images\\image.jpg",
       "PackagePath": "staticwebassets\\images\\image.jpg"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\images\\imagetwo.jpg",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\images\\imagetwo.jpg",
       "PackagePath": "staticwebassets\\images\\imagetwo.jpg"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\images\\imm.jpg",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\images\\imm.jpg",
       "PackagePath": "staticwebassets\\images\\imm.jpg"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\images\\immm.png",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\images\\immm.png",
       "PackagePath": "staticwebassets\\images\\immm.png"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\images\\logo-smartbot.png",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\images\\loading.gif",
+      "PackagePath": "staticwebassets\\images\\loading.gif"
+    },
+    {
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\images\\logo-smartbot.png",
       "PackagePath": "staticwebassets\\images\\logo-smartbot.png"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\images\\micosoft-azure.png",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\images\\micosoft-azure.png",
       "PackagePath": "staticwebassets\\images\\micosoft-azure.png"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\images\\search.jpg",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\images\\search.jpg",
       "PackagePath": "staticwebassets\\images\\search.jpg"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\images\\searchh.png",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\images\\searchh.png",
       "PackagePath": "staticwebassets\\images\\searchh.png"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\js\\site.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\js\\site.js",
       "PackagePath": "staticwebassets\\js\\site.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\LICENSE",
       "PackagePath": "staticwebassets\\lib\\bootstrap"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
       "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\jquery-validation-unobtrusive\\dist\\jquery.validate.unobtrusive.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\jquery-validation-unobtrusive\\dist\\jquery.validate.unobtrusive.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\dist\\jquery.validate.unobtrusive.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\jquery-validation-unobtrusive\\dist\\jquery.validate.unobtrusive.min.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\jquery-validation-unobtrusive\\dist\\jquery.validate.unobtrusive.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\dist\\jquery.validate.unobtrusive.min.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\jquery\\LICENSE.txt",
       "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\jquery\\dist\\jquery.js",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\jquery\\dist\\jquery.slim.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\jquery\\dist\\jquery.slim.js",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.slim.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\jquery\\dist\\jquery.slim.min.js",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\jquery\\dist\\jquery.slim.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.slim.min.js"
     },
     {
-      "Id": "C:\\MonApplicationAzure\\wwwroot\\lib\\jquery\\dist\\jquery.slim.min.map",
+      "Id": "C:\\Users\\HP\\Desktop\\AutomaticDeployementApp\\AutomaticDeploymentApp\\wwwroot\\lib\\jquery\\dist\\jquery.slim.min.map",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.slim.min.map"
     },
     {

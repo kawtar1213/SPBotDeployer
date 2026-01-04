@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Liste OpenAI avec Fetch";
+}
+
+<h2>Liste des Ressources OpenAI (via Fetch)</h2>
+
+<button id="loadBtn" class="btn btn-primary">Charger les ressources</button>
+
+<table class="table table-bordered mt-3" id="resourcesTable" style="display: none;">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Groupe de ressources</th>
+            <th>Région</th>
+            <th>Endpoint</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<div id="errorMessage" class="alert alert-danger" style="display: none;"></div>
+
+<script>
+document.getElementById('loadBtn').addEventListener('click', () => {
+    fetch('/Resource/GetOpenAiResourcesJson')
+        .then(response => {
+            if (!response.ok) throw new Error("Erreur HTTP : " + response.status);
+            return response.json();
+        })
+        .then(data => {
+            const tbody = document.querySelector('#resourcesTable tbody');
+            tbody.innerHTML = '';
+            data.forEach(resource => {
+                const row = `
+                    <tr>
+                        <td>${resource.name}</td>
+                        <td>${resource.resourceGroup}</td>
+                        <td>${resource.location}</td>
+                        <td><a href="${resource.endpoint}" target="_blank">${resource.endpoint}</a></td>
+                    </tr>`;
+                tbody.insertAdjacentHTML('beforeend', row);
+            });
+            document.getElementById('resourcesTable').style.display = '';
+            document.getElementById('errorMessage').style.display = 'none';
+        })
+        .catch(error => {
+            document.getElementById('errorMessage').innerText = error.message;
+            document.getElementById('errorMessage').style.display = '';
+            document.getElementById('resourcesTable').style.display = 'none';
+        });
+});
+</script>
